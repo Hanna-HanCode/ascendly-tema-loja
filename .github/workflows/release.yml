@@ -1,0 +1,56 @@
+# Release do Tema Ascendly (T-018, DEC-017, DEC-051).
+# Tag vX.Y.Z -> checagens -> ZIP do tema + pares-fontes.json + receita.mjs + receita.schema.json.
+# O Ascendly manda a URL do ZIP ao Ateliê, que sobe o tema com `shopify theme push` (Theme Access).
+name: release
+
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Versão da tag igual à do tema
+        run: |
+          tema=$(node -e "const s=require('./config/settings_schema.json');console.log(s.find(x=>x.name==='theme_info').theme_version)")
+          if [ "v$tema" != "$GITHUB_REF_NAME" ]; then
+            echo "tag $GITHUB_REF_NAME, mas config/settings_schema.json diz $tema"; exit 1
+          fi
+
+      - name: Checagens do tema
+        run: |
+          node scripts/checar-sem-html-livre.mjs
+          node scripts/checar-cores-fixas.mjs
+          node scripts/checar-ranges.mjs
+          node scripts/testar-receita.mjs
+          node --test scripts/testes/checagens.test.mjs
+
+      - name: shopify theme check
+        run: |
+          npm install --global @shopify/cli@latest
+          shopify theme check --fail-level error
+
+      - name: Empacotar
+        run: |
+          mkdir -p dist
+          zip -r -X "dist/tema-ascendly-${GITHUB_REF_NAME}.zip" assets config layout locales sections snippets templates
+          cp pares-fontes.json receita.schema.json ferramentas/receita.mjs dist/
+          (cd dist && sha256sum * > SHA256SUMS)
+
+      - name: Publicar a release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh release create "$GITHUB_REF_NAME" dist/* \
+            --title "Tema Ascendly $GITHUB_REF_NAME" \
+            --notes "ZIP do tema para shopify theme push, mais pares-fontes.json, receita.mjs e receita.schema.json desta versão."
