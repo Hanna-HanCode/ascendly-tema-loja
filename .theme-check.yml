@@ -1,0 +1,5 @@
+# Checagem oficial da Shopify (RNF-004). As pastas de exemplo dos scripts não são tema.
+ignore:
+  - scripts/**
+  - ferramentas/**
+  - exemplos/**

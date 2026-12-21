@@ -1,0 +1,4 @@
+{% for block in section.blocks %}{{ block.settings.trecho }}{% endfor %}
+{% schema %}
+{ "name": "Blocos", "blocks": [ { "type": "trecho", "name": "Trecho", "settings": [ { "type": "liquid", "id": "trecho", "label": "Trecho" } ] } ] }
+{% endschema %}

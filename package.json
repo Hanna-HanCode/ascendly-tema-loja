@@ -1,0 +1,12 @@
+{
+  "name": "ascendly-tema-loja",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Tema Ascendly: tema Online Store 2.0 das lojas lançadas pelo Ascendly",
+  "scripts": {
+    "checar": "node scripts/checar-sem-html-livre.mjs && node scripts/checar-cores-fixas.mjs && shopify theme check",
+    "testar": "node --test scripts/testes/checagens.test.mjs"
+  },
+  "engines": { "node": ">=20" }
+}
