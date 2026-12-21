@@ -37,7 +37,7 @@ jobs:
 
       - name: shopify theme check
         run: |
-          npm install --global @shopify/cli@latest
+          npm install --global @shopify/cli@5.2.9
           shopify theme check --fail-level error
 
       - name: Empacotar
