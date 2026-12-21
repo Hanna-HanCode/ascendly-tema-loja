@@ -20,7 +20,9 @@
     <s class="preco__antigo" aria-hidden="true">{{ alvo.compare_at_price | money }}</s>
     <span class="preco__atual" aria-hidden="true">{{ alvo.price | money }}</span>
   {%- elsif varia -%}
-    <span class="preco__atual">{{ 'produto.a_partir' | t: preco: produto.price_min | money }}</span>
+    {%- comment -%} O money vem antes: encadeado depois do t, ele recebe a frase e imprime R$ 0,00. {%- endcomment -%}
+    {%- assign preco_minimo = produto.price_min | money -%}
+    <span class="preco__atual">{{ 'produto.a_partir' | t: preco: preco_minimo }}</span>
   {%- else -%}
     <span class="preco__atual">{{ alvo.price | money }}</span>
   {%- endif -%}
