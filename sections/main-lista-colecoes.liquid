@@ -1,0 +1,26 @@
+<div class="pagina">
+  <header class="cabeca-pagina"><h1>{{ 'colecao.todas' | t }}</h1></header>
+  <ul class="grade-colecoes grade-colecoes--3" role="list">
+    {%- for colecao in collections -%}
+      {%- if colecao.handle == 'frontpage' -%}{%- continue -%}{%- endif -%}
+      <li>
+        <a class="cartao-colecao" href="{{ colecao.url }}">
+          <div class="midia midia--retrato">
+            {%- assign foto = colecao.featured_image | default: colecao.products.first.featured_media -%}
+            {% render 'imagem', imagem: foto, tamanhos: '(min-width: 750px) 33vw, 50vw', alt: colecao.title, placeholder: 'collection-1' %}
+          </div>
+          <span class="cartao-colecao__nome">{{ colecao.title | escape }}{% render 'icone', nome: 'seta' %}</span>
+        </a>
+      </li>
+    {%- endfor -%}
+  </ul>
+</div>
+
+{% schema %}
+{
+  "name": "Lista de coleções",
+  "tag": "section",
+  "class": "secao secao-main-lista-colecoes",
+  "settings": []
+}
+{% endschema %}

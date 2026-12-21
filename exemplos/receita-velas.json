@@ -1,0 +1,49 @@
+{
+  "versao": 1,
+  "tema_versao": "1.0.0",
+  "identidade": {
+    "cores": { "fundo": "#FAF7F2", "texto": "#1F1B16", "destaque": "#8A3B12", "destaque_texto": "#FFFFFF", "apoio": "#E9DFD3" },
+    "par_fontes": "playfair-worksans",
+    "logo": "shopify://shop_images/logo.png",
+    "favicon": "shopify://shop_images/favicon.png"
+  },
+  "aviso": { "texto": "Frete para todo o Brasil", "link": "/policies/shipping-policy" },
+  "inicio": [
+    {
+      "tipo": "banner",
+      "titulo": "Velas de soja feitas à mão",
+      "subtitulo": "Aromas suaves para deixar a casa com cara de casa.",
+      "botao_texto": "Ver coleção",
+      "botao_link": "/collections/velas-de-soja",
+      "imagem": "shopify://shop_images/banner_desktop.png",
+      "imagem_celular": "shopify://shop_images/banner_celular.png"
+    },
+    { "tipo": "grade_colecoes", "titulo": "Escolha o seu cantinho", "colecoes": ["velas-de-soja", "difusores"] },
+    { "tipo": "vitrine", "titulo": "Mais pedidas", "colecao": "velas-de-soja", "quantidade": 8 },
+    {
+      "tipo": "beneficios",
+      "itens": [
+        { "icone": "folha", "titulo": "Cera de soja", "texto": "Queima limpa, sem fumaça preta." },
+        { "icone": "caminhao", "titulo": "Envio para todo o Brasil", "texto": "Embalagem que protege o vidro." },
+        { "icone": "pix", "titulo": "Pix ou cartão", "texto": "Pague como preferir." }
+      ]
+    },
+    {
+      "tipo": "texto_imagem",
+      "titulo": "Do nosso ateliê para a sua casa",
+      "texto": "Cada vela é derramada à mão, em lotes pequenos.\n\nEscolhemos essências que lembram lugares e momentos.",
+      "imagem": "shopify://shop_images/texto_imagem.png"
+    },
+    {
+      "tipo": "faq",
+      "titulo": "Perguntas frequentes",
+      "perguntas": [
+        { "pergunta": "Quanto tempo a vela dura?", "resposta": "A vela de 180 g queima por cerca de 40 horas." },
+        { "pergunta": "Como faço a primeira queima?", "resposta": "Deixe acesa até a cera derreter até a borda do pote." },
+        { "pergunta": "Posso trocar?", "resposta": "Sim. Veja como na nossa política de troca." }
+      ]
+    },
+    { "tipo": "newsletter", "titulo": "Receba as novidades", "texto": "Lançamentos e ofertas direto no seu e-mail." }
+  ],
+  "rodape": { "texto": "Velas de soja feitas à mão em pequenos lotes.", "mostrar_pagamentos": true }
+}

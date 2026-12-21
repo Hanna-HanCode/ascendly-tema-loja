@@ -1,0 +1,81 @@
+{%- assign s = section.settings -%}
+<section class="secao{% if s.fundo == 'apoio' %} secao--apoio{% endif %}">
+  <div class="pagina">
+    {% render 'topo-secao', titulo: s.titulo, centro: true %}
+    {%- if section.blocks.size > 0 -%}
+      <ul class="beneficios{% if s.alinhamento == 'centro' %} beneficios--centro{% endif %}" role="list">
+        {%- for bloco in section.blocks limit: 4 -%}
+          <li class="beneficio" {{ bloco.shopify_attributes }}>
+            <span class="beneficio__icone">{% render 'icone', nome: bloco.settings.icone %}</span>
+            {%- if bloco.settings.titulo != blank -%}<h3 class="beneficio__titulo">{{ bloco.settings.titulo | escape }}</h3>{%- endif -%}
+            {%- if bloco.settings.texto != blank -%}<p class="beneficio__texto">{{ bloco.settings.texto | escape }}</p>{%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- elsif request.design_mode -%}
+      <p class="vazio">{{ 'secoes.vazio.beneficios' | t }}</p>
+    {%- endif -%}
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Benefícios",
+  "tag": "div",
+  "class": "secao-beneficios",
+  "max_blocks": 4,
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título (opcional)" },
+    {
+      "type": "select", "id": "alinhamento", "label": "Alinhamento",
+      "options": [ { "value": "centro", "label": "Centralizado" }, { "value": "esquerda", "label": "À esquerda" } ],
+      "default": "centro"
+    },
+    {
+      "type": "select", "id": "fundo", "label": "Fundo",
+      "options": [ { "value": "normal", "label": "Cor de fundo" }, { "value": "apoio", "label": "Cor de apoio" } ],
+      "default": "apoio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "beneficio",
+      "name": "Benefício",
+      "settings": [
+        {
+          "type": "select", "id": "icone", "label": "Ícone",
+          "options": [
+            { "value": "caminhao", "label": "Caminhão (frete)" },
+            { "value": "cadeado", "label": "Cadeado (compra segura)" },
+            { "value": "troca", "label": "Setas (troca)" },
+            { "value": "cartao", "label": "Cartão (parcelamento)" },
+            { "value": "pix", "label": "Pix" },
+            { "value": "presente", "label": "Presente" },
+            { "value": "folha", "label": "Folha (natural)" },
+            { "value": "estrela", "label": "Estrela" },
+            { "value": "coracao", "label": "Coração" },
+            { "value": "conversa", "label": "Balão (atendimento)" },
+            { "value": "relogio", "label": "Relógio (prazo)" },
+            { "value": "escudo", "label": "Escudo (garantia)" },
+            { "value": "pacote", "label": "Pacote (embalagem)" },
+            { "value": "medalha", "label": "Medalha (qualidade)" }
+          ],
+          "default": "caminhao"
+        },
+        { "type": "text", "id": "titulo", "label": "Título", "default": "Frete para todo o Brasil" },
+        { "type": "textarea", "id": "texto", "label": "Texto" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Benefícios",
+      "blocks": [
+        { "type": "beneficio", "settings": { "icone": "caminhao", "titulo": "Frete para todo o Brasil" } },
+        { "type": "beneficio", "settings": { "icone": "cadeado", "titulo": "Compra segura" } },
+        { "type": "beneficio", "settings": { "icone": "troca", "titulo": "Troca fácil" } }
+      ]
+    }
+  ]
+}
+{% endschema %}

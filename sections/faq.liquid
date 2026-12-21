@@ -1,0 +1,78 @@
+{%- assign s = section.settings -%}
+<section class="secao{% if s.fundo == 'apoio' %} secao--apoio{% endif %}">
+  <div class="pagina">
+    <div class="faq">
+      <div>
+        {%- if s.sobretitulo != blank -%}<span class="sobretitulo">{{ s.sobretitulo | escape }}</span>{%- endif -%}
+        {%- if s.titulo != blank -%}<h2 class="titulo-2">{{ s.titulo | escape }}</h2>{%- endif -%}
+        {%- if s.texto != blank -%}<div class="rte texto-suave">{{ s.texto }}</div>{%- endif -%}
+      </div>
+      <div>
+        {%- if section.blocks.size > 0 -%}
+          <div class="dobras">
+            {%- for bloco in section.blocks limit: 10 -%}
+              <details class="dobra" {{ bloco.shopify_attributes }}>
+                <summary>{{ bloco.settings.pergunta | escape }}{% render 'icone', nome: 'mais' %}</summary>
+                <div class="dobra__conteudo rte">{{ bloco.settings.resposta }}</div>
+              </details>
+            {%- endfor -%}
+          </div>
+        {%- elsif request.design_mode -%}
+          <p class="vazio">{{ 'secoes.vazio.perguntas' | t }}</p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+  {%- if section.blocks.size > 0 -%}
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "FAQPage",
+        "mainEntity": [
+          {%- for bloco in section.blocks limit: 10 -%}
+            {
+              "@type": "Question",
+              "name": {{ bloco.settings.pergunta | json }},
+              "acceptedAnswer": { "@type": "Answer", "text": {{ bloco.settings.resposta | strip_html | json }} }
+            }{% unless forloop.last %},{% endunless %}
+          {%- endfor -%}
+        ]
+      }
+    </script>
+  {%- endif -%}
+</section>
+
+{% schema %}
+{
+  "name": "Perguntas frequentes",
+  "tag": "div",
+  "class": "secao-faq",
+  "max_blocks": 10,
+  "settings": [
+    { "type": "text", "id": "sobretitulo", "label": "Sobretítulo (opcional)" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Perguntas frequentes" },
+    { "type": "richtext", "id": "texto", "label": "Texto (opcional)" },
+    {
+      "type": "select", "id": "fundo", "label": "Fundo",
+      "options": [ { "value": "normal", "label": "Cor de fundo" }, { "value": "apoio", "label": "Cor de apoio" } ],
+      "default": "normal"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "pergunta",
+      "name": "Pergunta",
+      "settings": [
+        { "type": "text", "id": "pergunta", "label": "Pergunta", "default": "Qual o prazo de entrega?" },
+        { "type": "richtext", "id": "resposta", "label": "Resposta", "default": "<p>Escreva a resposta aqui.</p>" }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Perguntas frequentes",
+      "blocks": [ { "type": "pergunta" }, { "type": "pergunta" }, { "type": "pergunta" } ]
+    }
+  ]
+}
+{% endschema %}

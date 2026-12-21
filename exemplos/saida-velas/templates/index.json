@@ -1,0 +1,162 @@
+{
+  "sections": {
+    "banner_1": {
+      "type": "banner",
+      "settings": {
+        "titulo": "Velas de soja feitas à mão",
+        "subtitulo": "Aromas suaves para deixar a casa com cara de casa.",
+        "botao_texto": "Ver coleção",
+        "botao_link": "shopify://collections/velas-de-soja",
+        "imagem": "shopify://shop_images/banner_desktop.png",
+        "imagem_celular": "shopify://shop_images/banner_celular.png",
+        "altura": "grande",
+        "alinhamento": "esquerda",
+        "escurecer": 40
+      }
+    },
+    "grade_colecoes_2": {
+      "type": "grade-colecoes",
+      "blocks": {
+        "colecao_1": {
+          "type": "colecao",
+          "settings": {
+            "colecao": "velas-de-soja"
+          }
+        },
+        "colecao_2": {
+          "type": "colecao",
+          "settings": {
+            "colecao": "difusores"
+          }
+        }
+      },
+      "block_order": [
+        "colecao_1",
+        "colecao_2"
+      ],
+      "settings": {
+        "titulo": "Escolha o seu cantinho",
+        "link_texto": "Ver todas",
+        "formato": "retrato",
+        "fundo": "normal"
+      }
+    },
+    "vitrine_3": {
+      "type": "vitrine-colecao",
+      "settings": {
+        "titulo": "Mais pedidas",
+        "colecao": "velas-de-soja",
+        "quantidade": 8,
+        "colunas": "4",
+        "mostrar_link": true,
+        "link_texto": "Ver todos",
+        "fundo": "normal"
+      }
+    },
+    "beneficios_4": {
+      "type": "beneficios",
+      "blocks": {
+        "beneficio_1": {
+          "type": "beneficio",
+          "settings": {
+            "icone": "folha",
+            "titulo": "Cera de soja",
+            "texto": "Queima limpa, sem fumaça preta."
+          }
+        },
+        "beneficio_2": {
+          "type": "beneficio",
+          "settings": {
+            "icone": "caminhao",
+            "titulo": "Envio para todo o Brasil",
+            "texto": "Embalagem que protege o vidro."
+          }
+        },
+        "beneficio_3": {
+          "type": "beneficio",
+          "settings": {
+            "icone": "pix",
+            "titulo": "Pix ou cartão",
+            "texto": "Pague como preferir."
+          }
+        }
+      },
+      "block_order": [
+        "beneficio_1",
+        "beneficio_2",
+        "beneficio_3"
+      ],
+      "settings": {
+        "titulo": "",
+        "alinhamento": "centro",
+        "fundo": "apoio"
+      }
+    },
+    "texto_imagem_5": {
+      "type": "texto-imagem",
+      "settings": {
+        "imagem": "shopify://shop_images/texto_imagem.png",
+        "formato": "retrato",
+        "lado": "esquerda",
+        "titulo": "Do nosso ateliê para a sua casa",
+        "texto": "<p>Cada vela é derramada à mão, em lotes pequenos.</p><p>Escolhemos essências que lembram lugares e momentos.</p>",
+        "botao_texto": "",
+        "botao_link": "",
+        "fundo": "normal"
+      }
+    },
+    "faq_6": {
+      "type": "faq",
+      "blocks": {
+        "pergunta_1": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Quanto tempo a vela dura?",
+            "resposta": "<p>A vela de 180 g queima por cerca de 40 horas.</p>"
+          }
+        },
+        "pergunta_2": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Como faço a primeira queima?",
+            "resposta": "<p>Deixe acesa até a cera derreter até a borda do pote.</p>"
+          }
+        },
+        "pergunta_3": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Posso trocar?",
+            "resposta": "<p>Sim. Veja como na nossa política de troca.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "pergunta_1",
+        "pergunta_2",
+        "pergunta_3"
+      ],
+      "settings": {
+        "titulo": "Perguntas frequentes",
+        "texto": "",
+        "fundo": "normal"
+      }
+    },
+    "newsletter_7": {
+      "type": "newsletter",
+      "settings": {
+        "titulo": "Receba as novidades",
+        "texto": "<p>Lançamentos e ofertas direto no seu e-mail.</p>",
+        "fundo": "apoio"
+      }
+    }
+  },
+  "order": [
+    "banner_1",
+    "grade_colecoes_2",
+    "vitrine_3",
+    "beneficios_4",
+    "texto_imagem_5",
+    "faq_6",
+    "newsletter_7"
+  ]
+}

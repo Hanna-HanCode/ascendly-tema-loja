@@ -1,5 +1,148 @@
 {
   "geral": {
-    "pular_para_conteudo": "Skip to content"
+    "pular_para_conteudo": "Skip to content",
+    "marcados_com": "Tagged \"{{ tags }}\"",
+    "pagina": "Page {{ page }}",
+    "aviso": "Announcement",
+    "anterior": "Previous",
+    "proxima": "Next",
+    "paginacao": "Pagination",
+    "ver_tudo": "View all"
+  },
+  "cabecalho": {
+    "abrir_menu": "Open menu",
+    "menu": "Main menu",
+    "ver_tudo": "View all",
+    "minha_conta": "My account",
+    "entrar": "Log in",
+    "buscar": "Search",
+    "carrinho": "Cart",
+    "itens_no_carrinho": {
+      "one": "{{ count }} item in cart",
+      "other": "{{ count }} items in cart"
+    }
+  },
+  "rodape": {
+    "rede": "Store {{ rede }}",
+    "menu": "Footer menu",
+    "pagamentos": "Payment methods"
+  },
+  "secoes": {
+    "vazio": {
+      "aviso": "Write the announcement text.",
+      "menu_rodape": "Choose a menu for the footer.",
+      "colecao": "Choose a collection in this section.",
+      "colecoes": "Choose 2 to 6 collections in this section.",
+      "produto": "Choose a product in this section.",
+      "produto_exemplo": "Product name",
+      "beneficios": "Add 3 or 4 benefits.",
+      "perguntas": "Add the questions for this section.",
+      "depoimentos": "Add real customer reviews. This section stays hidden in the store while it is empty.",
+      "colecao_sem_produtos": "This collection has no products yet.",
+      "imagem": "Choose an image.",
+      "titulo_exemplo": "Section title"
+    }
+  },
+  "produto": {
+    "comprar": "Add to cart",
+    "esgotado": "Sold out",
+    "indisponivel": "Unavailable",
+    "promo": "Sale",
+    "adicionado": "Added to your cart.",
+    "ver_carrinho": "View cart",
+    "erro": "Could not add it. Please try again.",
+    "quantidade": "Quantity",
+    "diminuir": "Decrease quantity",
+    "aumentar": "Increase quantity",
+    "de_por": "Was {{ antigo }}, now {{ atual }}",
+    "a_partir": "From {{ preco }}",
+    "galeria": "Product photos",
+    "foto": "Photo {{ numero }}",
+    "ver_produto": "View product",
+    "compartilhar": "Share",
+    "sku": "SKU: {{ sku }}",
+    "impostos": "Taxes included."
+  },
+  "colecao": {
+    "produtos": {
+      "one": "{{ count }} product",
+      "other": "{{ count }} products"
+    },
+    "ordenar": "Sort by",
+    "filtrar": "Filter",
+    "limpar": "Clear filters",
+    "remover_filtro": "Remove filter {{ filtro }}",
+    "de": "From",
+    "ate": "To",
+    "aplicar": "Apply",
+    "vazia": "No products match these filters.",
+    "todas": "All collections"
+  },
+  "busca": {
+    "titulo": "Search",
+    "campo": "What are you looking for?",
+    "botao": "Search",
+    "resultados": {
+      "one": "{{ count }} result for \"{{ termo }}\"",
+      "other": "{{ count }} results for \"{{ termo }}\""
+    },
+    "nenhum": "Nothing found for \"{{ termo }}\". Try another word.",
+    "tipo_pagina": "Page",
+    "tipo_artigo": "Article"
+  },
+  "carrinho": {
+    "titulo": "Your cart",
+    "vazio": "Your cart is empty.",
+    "continuar": "Continue shopping",
+    "subtotal": "Subtotal",
+    "frete_calculado": "Shipping and discounts calculated at checkout.",
+    "finalizar": "Check out",
+    "atualizar": "Update",
+    "remover": "Remove",
+    "remover_item": "Remove {{ titulo }}",
+    "nota": "Order note",
+    "total": "Total",
+    "produto": "Product",
+    "desconto": "Discount"
+  },
+  "contato": {
+    "nome": "Name",
+    "email": "Email",
+    "telefone": "Phone",
+    "mensagem": "Message",
+    "enviar": "Send",
+    "enviado": "Message sent. We will reply soon."
+  },
+  "newsletter": {
+    "email": "Your email",
+    "assinar": "Subscribe",
+    "obrigado": "Done! You will get our news."
+  },
+  "blog": {
+    "ler": "Read article",
+    "por": "By {{ autor }}",
+    "comentarios": {
+      "one": "{{ count }} comment",
+      "other": "{{ count }} comments"
+    },
+    "comentar": "Leave a comment",
+    "comentario_enviado": "Comment posted.",
+    "comentario_moderacao": "Comment sent. It will appear once approved.",
+    "voltar": "Back to blog",
+    "vazio": "No articles yet."
+  },
+  "erro_404": {
+    "titulo": "Page not found",
+    "texto": "The address may have changed or the page was removed.",
+    "voltar": "Back to the store"
+  },
+  "senha": {
+    "em_breve": "Opening soon",
+    "senha": "Password",
+    "entrar": "Enter",
+    "dono": "Are you the store owner?",
+    "dono_entrar": "Enter with the store password",
+    "erro": "Wrong password.",
+    "aviso_email": "Notify me"
   }
 }

@@ -1,0 +1,27 @@
+{%- comment -%} Preço de produto ou variante. Parâmetros: produto, variante (opcional), parcelas (opcional). {%- endcomment -%}
+{%- liquid
+  assign alvo = variante | default: produto.selected_or_first_available_variant
+  assign promo = false
+  if alvo.compare_at_price > alvo.price
+    assign promo = true
+  endif
+  assign varia = false
+  if variante == blank and produto.price_varies
+    assign varia = true
+  endif
+-%}
+<div class="preco{% if promo %} preco--promo{% endif %}">
+  {%- if promo -%}
+    {%- liquid
+      assign valor_antigo = alvo.compare_at_price | money
+      assign valor_atual = alvo.price | money
+    -%}
+    <span class="visualmente-oculto">{{ 'produto.de_por' | t: antigo: valor_antigo, atual: valor_atual }}</span>
+    <s class="preco__antigo" aria-hidden="true">{{ alvo.compare_at_price | money }}</s>
+    <span class="preco__atual" aria-hidden="true">{{ alvo.price | money }}</span>
+  {%- elsif varia -%}
+    <span class="preco__atual">{{ 'produto.a_partir' | t: preco: produto.price_min | money }}</span>
+  {%- else -%}
+    <span class="preco__atual">{{ alvo.price | money }}</span>
+  {%- endif -%}
+</div>

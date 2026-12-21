@@ -1,0 +1,48 @@
+{%- assign s = section.settings -%}
+<section class="secao{% if s.fundo == 'apoio' %} secao--apoio{% endif %}">
+  <div class="pagina">
+    <div class="garantia">
+      <span class="garantia__icone">{% render 'icone', nome: s.icone %}</span>
+      <div>
+        {%- if s.titulo != blank -%}<h2 class="titulo-3">{{ s.titulo | escape }}</h2>{%- endif -%}
+        {%- if s.texto != blank -%}<div class="rte texto-suave">{{ s.texto }}</div>{%- endif -%}
+        {%- if s.link_texto != blank and s.link != blank -%}
+          <p><a class="link-seta" href="{{ s.link }}">{{ s.link_texto | escape }}{% render 'icone', nome: 'seta' %}</a></p>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Garantia",
+  "tag": "div",
+  "class": "secao-garantia",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Troca e devolução" },
+    { "type": "richtext", "id": "texto", "label": "Texto", "default": "<p>Explique aqui como funciona a troca, como está na política da loja.</p>" },
+    {
+      "type": "select", "id": "icone", "label": "Ícone",
+      "options": [
+        { "value": "escudo", "label": "Escudo" },
+        { "value": "troca", "label": "Setas (troca)" },
+        { "value": "medalha", "label": "Medalha" },
+        { "value": "cadeado", "label": "Cadeado" },
+        { "value": "coracao", "label": "Coração" }
+      ],
+      "default": "escudo"
+    },
+    { "type": "text", "id": "link_texto", "label": "Texto do link (opcional)", "default": "Ler a política de troca" },
+    { "type": "url", "id": "link", "label": "Link" },
+    {
+      "type": "select", "id": "fundo", "label": "Fundo",
+      "options": [ { "value": "normal", "label": "Cor de fundo" }, { "value": "apoio", "label": "Cor de apoio" } ],
+      "default": "apoio"
+    }
+  ],
+  "presets": [
+    { "name": "Garantia" }
+  ]
+}
+{% endschema %}

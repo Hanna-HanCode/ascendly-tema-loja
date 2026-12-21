@@ -1,0 +1,41 @@
+{%- assign s = section.settings -%}
+{%- if s.produto != blank or request.design_mode -%}
+<section class="secao{% if s.fundo == 'apoio' %} secao--apoio{% endif %}">
+  <div class="pagina">
+    {% render 'topo-secao', sobretitulo: s.sobretitulo %}
+    {%- if s.produto != blank -%}
+      {% render 'produto-detalhe', produto: s.produto, secao: section, titulo_tag: 'h2', mostrar_descricao: false, mostrar_link_produto: true, mostrar_selos: false %}
+    {%- else -%}
+      {%- if request.design_mode -%}<p class="vazio">{{ 'secoes.vazio.produto' | t }}</p>{%- endif -%}
+      <div class="produto">
+        <div class="midia midia--quadrada">{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}</div>
+        <div class="produto__info">
+          <h2 class="produto__titulo titulo-2">{{ 'secoes.vazio.produto_exemplo' | t }}</h2>
+          <div class="preco"><span class="preco__atual">{{ 9990 | money }}</span></div>
+          <span class="botao botao--largo" aria-disabled="true">{{ 'produto.comprar' | t }}</span>
+        </div>
+      </div>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Produto em destaque",
+  "tag": "div",
+  "class": "secao-produto-destaque",
+  "settings": [
+    { "type": "text", "id": "sobretitulo", "label": "Sobretítulo (opcional)", "default": "Destaque" },
+    { "type": "product", "id": "produto", "label": "Produto" },
+    {
+      "type": "select", "id": "fundo", "label": "Fundo",
+      "options": [ { "value": "normal", "label": "Cor de fundo" }, { "value": "apoio", "label": "Cor de apoio" } ],
+      "default": "normal"
+    }
+  ],
+  "presets": [
+    { "name": "Produto em destaque" }
+  ]
+}
+{% endschema %}

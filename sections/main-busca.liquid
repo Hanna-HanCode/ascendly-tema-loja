@@ -1,0 +1,57 @@
+<div class="pagina">
+  <header class="cabeca-pagina cabeca-pagina--centro">
+    <h1>{{ 'busca.titulo' | t }}</h1>
+    <form class="busca-form" action="{{ routes.search_url }}" method="get" role="search">
+      <label class="visualmente-oculto" for="busca-termo">{{ 'busca.campo' | t }}</label>
+      <input id="busca-termo" type="search" name="q" value="{{ search.terms | escape }}" placeholder="{{ 'busca.campo' | t }}">
+      <input type="hidden" name="options[prefix]" value="last">
+      <button type="submit" class="botao">{{ 'busca.botao' | t }}</button>
+    </form>
+    {%- if search.performed -%}
+      <p class="cabeca-pagina__descricao" role="status">
+        {%- if search.results_count > 0 -%}
+          {{ 'busca.resultados' | t: count: search.results_count, termo: search.terms }}
+        {%- else -%}
+          {{ 'busca.nenhum' | t: termo: search.terms }}
+        {%- endif -%}
+      </p>
+    {%- endif -%}
+  </header>
+
+  {%- if search.performed and search.results_count > 0 -%}
+    {%- paginate search.results by 24 -%}
+      {%- liquid
+        assign produtos = search.results | where: 'object_type', 'product'
+        assign outros = search.results | where: 'object_type', 'page'
+        assign artigos = search.results | where: 'object_type', 'article'
+      -%}
+      {%- if produtos.size > 0 -%}
+        <ul class="grade-produtos grade-produtos--4" role="list">
+          {%- for produto in produtos -%}
+            <li>{% render 'cartao-produto', produto: produto, titulo_tag: 'h2' %}</li>
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+      {%- if outros.size > 0 or artigos.size > 0 -%}
+        <div class="pagina--estreita" style="margin-top: 3rem; padding: 0">
+          {%- for item in outros -%}
+            <a class="resultado-texto" href="{{ item.url }}"><span class="resultado-texto__tipo">{{ 'busca.tipo_pagina' | t }}</span><strong>{{ item.title | escape }}</strong></a>
+          {%- endfor -%}
+          {%- for item in artigos -%}
+            <a class="resultado-texto" href="{{ item.url }}"><span class="resultado-texto__tipo">{{ 'busca.tipo_artigo' | t }}</span><strong>{{ item.title | escape }}</strong></a>
+          {%- endfor -%}
+        </div>
+      {%- endif -%}
+      {% render 'paginacao', paginacao: paginate %}
+    {%- endpaginate -%}
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Busca",
+  "tag": "section",
+  "class": "secao secao-main-busca",
+  "settings": []
+}
+{% endschema %}

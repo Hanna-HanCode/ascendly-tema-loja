@@ -4,3 +4,4 @@ dist/
 *.zip
 .env
 .loja-teste.txt
+fotos/

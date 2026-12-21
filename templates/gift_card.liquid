@@ -1,0 +1,25 @@
+{%- layout none -%}
+<!doctype html>
+<html lang="{{ request.locale.iso_code }}">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{{ shop.name }}</title>
+    {% render 'variaveis-css' %}
+    {{ 'tema.css' | asset_url | stylesheet_tag }}
+    {{ content_for_header }}
+  </head>
+  <body>
+    <main class="senha">
+      <div class="senha__caixa">
+        <p class="cabecalho__nome">{{ shop.name }}</p>
+        <h1 class="titulo-2">{{ gift_card.balance | money }}</h1>
+        <p class="texto-suave">{{ gift_card.code | format_code }}</p>
+        {%- if gift_card.expired or gift_card.enabled == false -%}
+          <p class="produto__erro">{{ 'produto.indisponivel' | t }}</p>
+        {%- endif -%}
+        <a class="botao" href="{{ shop.url }}">{{ 'erro_404.voltar' | t }}</a>
+      </div>
+    </main>
+  </body>
+</html>

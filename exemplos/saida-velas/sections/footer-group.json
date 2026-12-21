@@ -1,0 +1,17 @@
+{
+  "type": "footer",
+  "name": "Rodapé",
+  "sections": {
+    "rodape": {
+      "type": "rodape",
+      "settings": {
+        "texto": "<p>Velas de soja feitas à mão em pequenos lotes.</p>",
+        "menu": "footer",
+        "mostrar_pagamentos": true
+      }
+    }
+  },
+  "order": [
+    "rodape"
+  ]
+}

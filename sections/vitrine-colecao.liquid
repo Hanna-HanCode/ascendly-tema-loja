@@ -1,0 +1,69 @@
+{%- liquid
+  assign s = section.settings
+  assign colecao = s.colecao
+  assign quantidade = s.quantidade
+-%}
+{%- if colecao != blank or request.design_mode -%}
+<section class="secao{% if s.fundo == 'apoio' %} secao--apoio{% endif %}">
+  <div class="pagina">
+    {%- liquid
+      assign titulo = s.titulo
+      if titulo == blank and colecao != blank
+        assign titulo = colecao.title
+      endif
+      assign link = ''
+      if s.mostrar_link and colecao != blank
+        assign link = colecao.url
+      endif
+    -%}
+    {% render 'topo-secao', sobretitulo: s.sobretitulo, titulo: titulo, link: link, link_texto: s.link_texto %}
+
+    {%- if colecao != blank and colecao.products_count > 0 -%}
+      <ul class="grade-produtos{% if s.colunas == '4' %} grade-produtos--4{% endif %}" role="list">
+        {%- for produto in colecao.products limit: quantidade -%}
+          <li>{% render 'cartao-produto', produto: produto %}</li>
+        {%- endfor -%}
+      </ul>
+    {%- elsif colecao != blank -%}
+      <p class="vazio">{{ 'secoes.vazio.colecao_sem_produtos' | t }}</p>
+    {%- else -%}
+      {%- if request.design_mode -%}<p class="vazio">{{ 'secoes.vazio.colecao' | t }}</p>{%- endif -%}
+      <ul class="grade-produtos{% if s.colunas == '4' %} grade-produtos--4{% endif %}" role="list">
+        {%- assign n_exemplo = s.colunas | plus: 0 -%}
+        {%- for i in (1..n_exemplo) -%}
+          <li>{% render 'cartao-produto', produto: blank %}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Vitrine de coleção",
+  "tag": "div",
+  "class": "secao-vitrine",
+  "settings": [
+    { "type": "text", "id": "sobretitulo", "label": "Sobretítulo (opcional)" },
+    { "type": "text", "id": "titulo", "label": "Título", "info": "Vazio usa o nome da coleção." },
+    { "type": "collection", "id": "colecao", "label": "Coleção" },
+    { "type": "range", "id": "quantidade", "label": "Quantidade de produtos", "min": 4, "max": 12, "step": 1, "default": 8 },
+    {
+      "type": "select", "id": "colunas", "label": "Colunas no computador",
+      "options": [ { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ],
+      "default": "4"
+    },
+    { "type": "checkbox", "id": "mostrar_link", "label": "Mostrar o link para a coleção", "default": true },
+    { "type": "text", "id": "link_texto", "label": "Texto do link", "default": "Ver todos" },
+    {
+      "type": "select", "id": "fundo", "label": "Fundo",
+      "options": [ { "value": "normal", "label": "Cor de fundo" }, { "value": "apoio", "label": "Cor de apoio" } ],
+      "default": "normal"
+    }
+  ],
+  "presets": [
+    { "name": "Vitrine de coleção" }
+  ]
+}
+{% endschema %}

@@ -1,5 +1,148 @@
 {
   "geral": {
-    "pular_para_conteudo": "Pular para o conteúdo"
+    "pular_para_conteudo": "Pular para o conteúdo",
+    "marcados_com": "Marcados com \"{{ tags }}\"",
+    "pagina": "Página {{ page }}",
+    "aviso": "Aviso",
+    "anterior": "Anterior",
+    "proxima": "Próxima",
+    "paginacao": "Paginação",
+    "ver_tudo": "Ver tudo"
+  },
+  "cabecalho": {
+    "abrir_menu": "Abrir menu",
+    "menu": "Menu principal",
+    "ver_tudo": "Ver tudo",
+    "minha_conta": "Minha conta",
+    "entrar": "Entrar",
+    "buscar": "Buscar",
+    "carrinho": "Carrinho",
+    "itens_no_carrinho": {
+      "one": "{{ count }} item no carrinho",
+      "other": "{{ count }} itens no carrinho"
+    }
+  },
+  "rodape": {
+    "rede": "{{ rede }} da loja",
+    "menu": "Menu do rodapé",
+    "pagamentos": "Formas de pagamento"
+  },
+  "secoes": {
+    "vazio": {
+      "aviso": "Escreva o texto da faixa de aviso.",
+      "menu_rodape": "Escolha um menu para o rodapé.",
+      "colecao": "Escolha uma coleção nesta seção.",
+      "colecoes": "Escolha de 2 a 6 coleções nesta seção.",
+      "produto": "Escolha um produto nesta seção.",
+      "produto_exemplo": "Nome do produto",
+      "beneficios": "Adicione de 3 a 4 benefícios.",
+      "perguntas": "Adicione as perguntas desta seção.",
+      "depoimentos": "Adicione depoimentos reais de clientes. Esta seção não aparece na loja enquanto estiver vazia.",
+      "colecao_sem_produtos": "Esta coleção ainda não tem produtos.",
+      "imagem": "Escolha uma imagem.",
+      "titulo_exemplo": "Título da seção"
+    }
+  },
+  "produto": {
+    "comprar": "Adicionar ao carrinho",
+    "esgotado": "Esgotado",
+    "indisponivel": "Indisponível",
+    "promo": "Oferta",
+    "adicionado": "Produto adicionado ao carrinho.",
+    "ver_carrinho": "Ver carrinho",
+    "erro": "Não foi possível adicionar. Tente de novo.",
+    "quantidade": "Quantidade",
+    "diminuir": "Diminuir quantidade",
+    "aumentar": "Aumentar quantidade",
+    "de_por": "De {{ antigo }} por {{ atual }}",
+    "a_partir": "A partir de {{ preco }}",
+    "galeria": "Fotos do produto",
+    "foto": "Foto {{ numero }}",
+    "ver_produto": "Ver produto",
+    "compartilhar": "Compartilhar",
+    "sku": "Código: {{ sku }}",
+    "impostos": "Impostos incluídos."
+  },
+  "colecao": {
+    "produtos": {
+      "one": "{{ count }} produto",
+      "other": "{{ count }} produtos"
+    },
+    "ordenar": "Ordenar por",
+    "filtrar": "Filtrar",
+    "limpar": "Limpar filtros",
+    "remover_filtro": "Remover filtro {{ filtro }}",
+    "de": "De",
+    "ate": "Até",
+    "aplicar": "Aplicar",
+    "vazia": "Nenhum produto encontrado com esses filtros.",
+    "todas": "Todas as coleções"
+  },
+  "busca": {
+    "titulo": "Busca",
+    "campo": "O que você procura?",
+    "botao": "Buscar",
+    "resultados": {
+      "one": "{{ count }} resultado para \"{{ termo }}\"",
+      "other": "{{ count }} resultados para \"{{ termo }}\""
+    },
+    "nenhum": "Nada encontrado para \"{{ termo }}\". Tente outra palavra.",
+    "tipo_pagina": "Página",
+    "tipo_artigo": "Artigo"
+  },
+  "carrinho": {
+    "titulo": "Seu carrinho",
+    "vazio": "Seu carrinho está vazio.",
+    "continuar": "Continuar comprando",
+    "subtotal": "Subtotal",
+    "frete_calculado": "Frete e descontos calculados no pagamento.",
+    "finalizar": "Finalizar compra",
+    "atualizar": "Atualizar",
+    "remover": "Remover",
+    "remover_item": "Remover {{ titulo }}",
+    "nota": "Observação do pedido",
+    "total": "Total",
+    "produto": "Produto",
+    "desconto": "Desconto"
+  },
+  "contato": {
+    "nome": "Nome",
+    "email": "E-mail",
+    "telefone": "Telefone",
+    "mensagem": "Mensagem",
+    "enviar": "Enviar",
+    "enviado": "Mensagem enviada. Respondemos em breve."
+  },
+  "newsletter": {
+    "email": "Seu e-mail",
+    "assinar": "Assinar",
+    "obrigado": "Pronto! Você vai receber as novidades."
+  },
+  "blog": {
+    "ler": "Ler artigo",
+    "por": "Por {{ autor }}",
+    "comentarios": {
+      "one": "{{ count }} comentário",
+      "other": "{{ count }} comentários"
+    },
+    "comentar": "Deixe um comentário",
+    "comentario_enviado": "Comentário enviado.",
+    "comentario_moderacao": "Comentário enviado. Ele aparece depois de aprovado.",
+    "voltar": "Voltar ao blog",
+    "vazio": "Ainda não há artigos."
+  },
+  "erro_404": {
+    "titulo": "Página não encontrada",
+    "texto": "O endereço pode ter mudado ou a página saiu do ar.",
+    "voltar": "Voltar para a loja"
+  },
+  "senha": {
+    "em_breve": "Em breve",
+    "senha": "Senha",
+    "entrar": "Entrar",
+    "dono": "É o dono da loja?",
+    "dono_entrar": "Entrar com a senha da loja",
+    "erro": "Senha incorreta.",
+    "aviso_email": "Avise-me quando abrir"
   }
 }

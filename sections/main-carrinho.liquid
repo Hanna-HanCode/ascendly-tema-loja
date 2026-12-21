@@ -1,0 +1,76 @@
+<div class="pagina">
+  <header class="cabeca-pagina"><h1>{{ 'carrinho.titulo' | t }}</h1></header>
+
+  {%- if cart.item_count > 0 -%}
+    <form class="carrinho" action="{{ routes.cart_url }}" method="post" novalidate data-carrinho-form>
+      <div>
+        <ul class="carrinho__itens" role="list">
+          {%- for item in cart.items -%}
+            <li class="item-carrinho">
+              <a href="{{ item.url }}" class="midia midia--quadrada" tabindex="-1" aria-hidden="true">
+                {% render 'imagem', imagem: item.image, tamanhos: '7rem', larguras: '120, 240', alt: '', placeholder: 'product-1' %}
+              </a>
+              <div>
+                <a class="item-carrinho__nome" href="{{ item.url }}">{{ item.product.title | escape }}</a>
+                {%- unless item.product.has_only_default_variant -%}
+                  <p class="item-carrinho__variante">{{ item.variant.title | escape }}</p>
+                {%- endunless -%}
+                {%- for propriedade in item.properties -%}
+                  {%- assign primeira = propriedade.first | slice: 0 -%}
+                  {%- if propriedade.last != blank and primeira != '_' -%}
+                    <p class="item-carrinho__variante">{{ propriedade.first | escape }}: {{ propriedade.last | escape }}</p>
+                  {%- endif -%}
+                {%- endfor -%}
+                <p class="item-carrinho__variante">{{ item.final_price | money }}</p>
+                <div class="item-carrinho__controles">
+                  <div class="quantidade">
+                    <button type="button" data-quantidade-passo="-1" aria-label="{{ 'produto.diminuir' | t }}">{% render 'icone', nome: 'menos' %}</button>
+                    <input type="number" name="updates[]" value="{{ item.quantity }}" min="0" inputmode="numeric" aria-label="{{ 'produto.quantidade' | t }}: {{ item.product.title | escape }}">
+                    <button type="button" data-quantidade-passo="1" aria-label="{{ 'produto.aumentar' | t }}">{% render 'icone', nome: 'mais' %}</button>
+                  </div>
+                  <a class="item-carrinho__remover" href="{{ item.url_to_remove }}" aria-label="{{ 'carrinho.remover_item' | t: titulo: item.product.title }}">{{ 'carrinho.remover' | t }}</a>
+                </div>
+              </div>
+              <p class="item-carrinho__total">{{ item.final_line_price | money }}</p>
+            </li>
+          {%- endfor -%}
+        </ul>
+        {%- if section.settings.nota -%}
+          <div class="campo carrinho__nota" style="margin-top: 1.5rem">
+            <label for="nota-carrinho">{{ 'carrinho.nota' | t }}</label>
+            <textarea id="nota-carrinho" name="note">{{ cart.note }}</textarea>
+          </div>
+        {%- endif -%}
+      </div>
+
+      <aside class="carrinho__resumo">
+        {%- for desconto in cart.cart_level_discount_applications -%}
+          <p class="carrinho__linha"><span>{{ 'carrinho.desconto' | t }}: {{ desconto.title | escape }}</span><span>-{{ desconto.total_allocated_amount | money }}</span></p>
+        {%- endfor -%}
+        <p class="carrinho__linha carrinho__total"><span>{{ 'carrinho.subtotal' | t }}</span><span>{{ cart.total_price | money_with_currency }}</span></p>
+        <p class="texto-suave">{{ 'carrinho.frete_calculado' | t }}</p>
+        <button type="submit" name="checkout" class="botao botao--largo">{{ 'carrinho.finalizar' | t }}</button>
+        <button type="submit" name="update" class="botao botao--contorno botao--largo produto__sem-js">{{ 'carrinho.atualizar' | t }}</button>
+        {%- if additional_checkout_buttons -%}
+          <div>{{ content_for_additional_checkout_buttons }}</div>
+        {%- endif -%}
+      </aside>
+    </form>
+  {%- else -%}
+    <div class="carrinho__vazio">
+      <p>{{ 'carrinho.vazio' | t }}</p>
+      <a class="botao" href="{{ routes.all_products_collection_url }}">{{ 'carrinho.continuar' | t }}</a>
+    </div>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Carrinho",
+  "tag": "section",
+  "class": "secao secao-main-carrinho",
+  "settings": [
+    { "type": "checkbox", "id": "nota", "label": "Mostrar campo de observação do pedido", "default": false }
+  ]
+}
+{% endschema %}

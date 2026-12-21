@@ -1,0 +1,25 @@
+{
+  "type": "header",
+  "name": "Cabeçalho",
+  "sections": {
+    "aviso": {
+      "type": "faixa-aviso",
+      "settings": {
+        "texto": "Frete para todo o Brasil",
+        "link": "/policies/shipping-policy"
+      }
+    },
+    "cabecalho": {
+      "type": "cabecalho",
+      "settings": {
+        "menu": "main-menu",
+        "mostrar_busca": true,
+        "fixo": true
+      }
+    }
+  },
+  "order": [
+    "aviso",
+    "cabecalho"
+  ]
+}

@@ -1,0 +1,76 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Receita do Tema Ascendly",
+  "description": "Entrada de ferramentas/receita.mjs. Regras que dependem do lançamento (coleção existe, par de fontes da lista, contraste) ficam em validarReceita().",
+  "type": "object",
+  "required": ["versao", "tema_versao", "identidade", "inicio"],
+  "additionalProperties": false,
+  "$defs": {
+    "cor": { "type": "string", "pattern": "^#[0-9a-fA-F]{6}$" },
+    "imagem": { "type": "string", "pattern": "^shopify://shop_images/[^/\\s]+$" },
+    "link": { "type": "string", "pattern": "^(/[^\\s]*|https://[^\\s]+)$" },
+    "handle": { "type": "string", "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$" },
+    "texto": { "type": "string", "minLength": 1 }
+  },
+  "properties": {
+    "versao": { "const": 1 },
+    "tema_versao": { "type": "string" },
+    "identidade": {
+      "type": "object",
+      "required": ["cores", "par_fontes"],
+      "additionalProperties": false,
+      "properties": {
+        "cores": {
+          "type": "object",
+          "required": ["fundo", "texto", "destaque", "destaque_texto", "apoio"],
+          "additionalProperties": false,
+          "properties": {
+            "fundo": { "$ref": "#/$defs/cor" },
+            "texto": { "$ref": "#/$defs/cor" },
+            "destaque": { "$ref": "#/$defs/cor" },
+            "destaque_texto": { "$ref": "#/$defs/cor" },
+            "apoio": { "$ref": "#/$defs/cor" }
+          }
+        },
+        "par_fontes": { "type": "string", "description": "id de pares-fontes.json" },
+        "logo": { "$ref": "#/$defs/imagem" },
+        "favicon": { "$ref": "#/$defs/imagem" }
+      }
+    },
+    "aviso": {
+      "type": "object",
+      "required": ["texto"],
+      "properties": { "texto": { "type": "string", "minLength": 1, "maxLength": 120 }, "link": { "$ref": "#/$defs/link" } }
+    },
+    "inicio": {
+      "type": "array",
+      "minItems": 3,
+      "maxItems": 9,
+      "items": {
+        "type": "object",
+        "required": ["tipo"],
+        "properties": {
+          "tipo": {
+            "enum": ["banner", "vitrine", "grade_colecoes", "beneficios", "produto_destaque", "faq", "garantia", "texto_imagem", "newsletter"],
+            "description": "depoimentos não existe aqui: o lançador nunca gera depoimento"
+          }
+        },
+        "allOf": [
+          { "if": { "properties": { "tipo": { "const": "banner" } } }, "then": { "required": ["titulo"], "properties": { "titulo": { "$ref": "#/$defs/texto" }, "subtitulo": { "type": "string" }, "botao_texto": { "type": "string" }, "botao_link": { "$ref": "#/$defs/link" }, "imagem": { "$ref": "#/$defs/imagem" }, "imagem_celular": { "$ref": "#/$defs/imagem" } } } },
+          { "if": { "properties": { "tipo": { "const": "vitrine" } } }, "then": { "required": ["colecao"], "properties": { "titulo": { "type": "string" }, "colecao": { "$ref": "#/$defs/handle" }, "quantidade": { "type": "integer", "minimum": 4, "maximum": 12 } } } },
+          { "if": { "properties": { "tipo": { "const": "grade_colecoes" } } }, "then": { "required": ["colecoes"], "properties": { "titulo": { "type": "string" }, "colecoes": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "$ref": "#/$defs/handle" } } } } },
+          { "if": { "properties": { "tipo": { "const": "beneficios" } } }, "then": { "required": ["itens"], "properties": { "titulo": { "type": "string" }, "itens": { "type": "array", "minItems": 3, "maxItems": 4, "items": { "type": "object", "required": ["icone", "titulo"], "properties": { "icone": { "enum": ["caminhao", "cadeado", "troca", "cartao", "pix", "presente", "folha", "estrela", "coracao", "conversa", "relogio", "escudo", "pacote", "medalha"] }, "titulo": { "$ref": "#/$defs/texto" }, "texto": { "type": "string" } } } } } } },
+          { "if": { "properties": { "tipo": { "const": "produto_destaque" } } }, "then": { "required": ["produto"], "properties": { "produto": { "$ref": "#/$defs/handle" }, "sobretitulo": { "type": "string" } } } },
+          { "if": { "properties": { "tipo": { "const": "faq" } } }, "then": { "required": ["perguntas"], "properties": { "titulo": { "type": "string" }, "texto": { "type": "string" }, "perguntas": { "type": "array", "minItems": 3, "maxItems": 10, "items": { "type": "object", "required": ["pergunta", "resposta"], "properties": { "pergunta": { "$ref": "#/$defs/texto" }, "resposta": { "$ref": "#/$defs/texto" } } } } } } },
+          { "if": { "properties": { "tipo": { "const": "garantia" } } }, "then": { "required": ["titulo", "texto"], "properties": { "titulo": { "$ref": "#/$defs/texto" }, "texto": { "$ref": "#/$defs/texto" }, "icone": { "enum": ["escudo", "troca", "medalha", "cadeado", "coracao"] }, "link": { "$ref": "#/$defs/link" }, "link_texto": { "type": "string" } } } },
+          { "if": { "properties": { "tipo": { "const": "texto_imagem" } } }, "then": { "required": ["titulo", "texto"], "properties": { "titulo": { "$ref": "#/$defs/texto" }, "texto": { "$ref": "#/$defs/texto" }, "imagem": { "$ref": "#/$defs/imagem" }, "lado": { "enum": ["esquerda", "direita"] }, "botao_texto": { "type": "string" }, "botao_link": { "$ref": "#/$defs/link" } } } },
+          { "if": { "properties": { "tipo": { "const": "newsletter" } } }, "then": { "required": ["titulo"], "properties": { "titulo": { "$ref": "#/$defs/texto" }, "texto": { "type": "string" } } } }
+        ]
+      }
+    },
+    "rodape": {
+      "type": "object",
+      "properties": { "texto": { "type": "string" }, "mostrar_pagamentos": { "type": "boolean" } }
+    }
+  }
+}

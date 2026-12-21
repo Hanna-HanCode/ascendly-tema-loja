@@ -1,0 +1,64 @@
+{%- comment -%}
+  Único lugar do tema que transforma a identidade (settings_data.json) em CSS (RF-036).
+  O resto do tema só usa var(--...). checar-cores-fixas.mjs libera só este arquivo e config/.
+{%- endcomment -%}
+{%- liquid
+  assign fonte_titulo_negrito = settings.fonte_titulo | font_modify: 'weight', 'bold'
+  assign fonte_texto_negrito = settings.fonte_texto | font_modify: 'weight', 'bold'
+  assign fonte_texto_italico = settings.fonte_texto | font_modify: 'style', 'italic'
+  assign fonte_texto_medio = settings.fonte_texto | font_modify: 'weight', '+100'
+
+  case settings.cantos
+    when 'reto'
+      assign raio = '0px'
+      assign raio_botao = '0px'
+    when 'pilula'
+      assign raio = '18px'
+      assign raio_botao = '999px'
+    else
+      assign raio = '8px'
+      assign raio_botao = '6px'
+  endcase
+
+  assign destaque_escuro = settings.cor_destaque | color_darken: 8
+  assign texto_suave = settings.cor_texto | color_mix: settings.cor_fundo, 72
+  assign borda = settings.cor_texto | color_mix: settings.cor_fundo, 16
+-%}
+<style>
+  {{ settings.fonte_titulo | font_face: font_display: 'swap' }}
+  {{ fonte_titulo_negrito | font_face: font_display: 'swap' }}
+  {{ settings.fonte_texto | font_face: font_display: 'swap' }}
+  {{ fonte_texto_negrito | font_face: font_display: 'swap' }}
+  {{ fonte_texto_italico | font_face: font_display: 'swap' }}
+  {{ fonte_texto_medio | font_face: font_display: 'swap' }}
+
+  :root {
+    --cor-fundo: {{ settings.cor_fundo }};
+    --cor-texto: {{ settings.cor_texto }};
+    --cor-destaque: {{ settings.cor_destaque }};
+    --cor-destaque-texto: {{ settings.cor_destaque_texto }};
+    --cor-apoio: {{ settings.cor_apoio }};
+
+    --cor-fundo-rgb: {{ settings.cor_fundo.red }} {{ settings.cor_fundo.green }} {{ settings.cor_fundo.blue }};
+    --cor-texto-rgb: {{ settings.cor_texto.red }} {{ settings.cor_texto.green }} {{ settings.cor_texto.blue }};
+    --cor-destaque-rgb: {{ settings.cor_destaque.red }} {{ settings.cor_destaque.green }} {{ settings.cor_destaque.blue }};
+
+    --cor-destaque-forte: {{ destaque_escuro }};
+    --cor-texto-suave: {{ texto_suave }};
+    --cor-borda: {{ borda }};
+
+    --fonte-titulo: {{ settings.fonte_titulo.family }}, {{ settings.fonte_titulo.fallback_families }};
+    --fonte-titulo-estilo: {{ settings.fonte_titulo.style }};
+    --fonte-titulo-peso: {{ settings.fonte_titulo.weight }};
+    --fonte-texto: {{ settings.fonte_texto.family }}, {{ settings.fonte_texto.fallback_families }};
+    --fonte-texto-estilo: {{ settings.fonte_texto.style }};
+    --fonte-texto-peso: {{ settings.fonte_texto.weight }};
+    --fonte-texto-peso-negrito: {{ fonte_texto_negrito.weight | default: 700 }};
+    --titulo-escala: {{ settings.titulo_escala | divided_by: 100.0 }};
+
+    --raio: {{ raio }};
+    --raio-botao: {{ raio_botao }};
+    --largura-pagina: {{ settings.largura_pagina }}px;
+    --logo-largura: {{ settings.logo_largura }}px;
+  }
+</style>

@@ -1,4 +1,29 @@
 {
-  "sections": {},
-  "order": []
+  "sections": {
+    "banner": { "type": "banner", "settings": {} },
+    "beneficios": {
+      "type": "beneficios",
+      "blocks": {
+        "b1": { "type": "beneficio", "settings": { "icone": "caminhao", "titulo": "Frete para todo o Brasil" } },
+        "b2": { "type": "beneficio", "settings": { "icone": "cadeado", "titulo": "Compra segura" } },
+        "b3": { "type": "beneficio", "settings": { "icone": "cartao", "titulo": "Pague como preferir" } }
+      },
+      "block_order": ["b1", "b2", "b3"],
+      "settings": {}
+    },
+    "colecoes": {
+      "type": "grade-colecoes",
+      "blocks": {
+        "c1": { "type": "colecao", "settings": {} },
+        "c2": { "type": "colecao", "settings": {} },
+        "c3": { "type": "colecao", "settings": {} }
+      },
+      "block_order": ["c1", "c2", "c3"],
+      "settings": {}
+    },
+    "vitrine": { "type": "vitrine-colecao", "settings": { "titulo": "Mais vendidos" } },
+    "historia": { "type": "texto-imagem", "settings": {} },
+    "newsletter": { "type": "newsletter", "settings": {} }
+  },
+  "order": ["banner", "beneficios", "colecoes", "vitrine", "historia", "newsletter"]
 }

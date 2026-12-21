@@ -1,0 +1,13 @@
+<div class="pagina pagina--estreita">
+  <header class="cabeca-pagina"><h1>{{ page.title | escape }}</h1></header>
+  <div class="rte">{{ page.content }}</div>
+</div>
+
+{% schema %}
+{
+  "name": "Página",
+  "tag": "section",
+  "class": "secao secao-main-pagina",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,47 @@
+<div class="senha">
+  <div class="senha__caixa">
+    {%- if settings.logo != blank -%}
+      {{ settings.logo | image_url: width: 600 | image_tag: class: 'senha__logo', alt: shop.name, widths: '200, 300, 400, 600' }}
+    {%- else -%}
+      <p class="cabecalho__nome">{{ shop.name }}</p>
+    {%- endif -%}
+    <h1 class="titulo-2">{{ section.settings.titulo | default: shop.password_message | escape }}</h1>
+    {%- if section.settings.texto != blank -%}<div class="rte texto-suave">{{ section.settings.texto }}</div>{%- endif -%}
+
+    {%- if section.settings.mostrar_email -%}
+      {%- form 'customer', class: 'senha__form', id: 'senha-email' -%}
+        <input type="hidden" name="contact[tags]" value="prelancamento">
+        {%- if form.posted_successfully? -%}
+          <p class="mensagem" role="status">{{ 'newsletter.obrigado' | t }}</p>
+        {%- else -%}
+          <label class="visualmente-oculto" for="senha-email-campo">{{ 'newsletter.email' | t }}</label>
+          <input id="senha-email-campo" type="email" name="contact[email]" required placeholder="{{ 'newsletter.email' | t }}" autocomplete="email">
+          <button type="submit" class="botao">{{ 'senha.aviso_email' | t }}</button>
+        {%- endif -%}
+      {%- endform -%}
+    {%- endif -%}
+
+    <details class="senha__entrar">
+      <summary>{{ 'senha.dono' | t }}</summary>
+      {%- form 'storefront_password', class: 'senha__form', id: 'senha-loja' -%}
+        {%- if form.errors -%}<p class="produto__erro" role="alert">{{ 'senha.erro' | t }}</p>{%- endif -%}
+        <label class="visualmente-oculto" for="senha-campo">{{ 'senha.senha' | t }}</label>
+        <input id="senha-campo" type="password" name="password" autocomplete="current-password" placeholder="{{ 'senha.senha' | t }}">
+        <button type="submit" class="botao botao--contorno">{{ 'senha.entrar' | t }}</button>
+      {%- endform -%}
+    </details>
+  </div>
+</div>
+
+{% schema %}
+{
+  "name": "Página de senha",
+  "tag": "section",
+  "class": "secao-main-senha",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Em breve" },
+    { "type": "richtext", "id": "texto", "label": "Texto" },
+    { "type": "checkbox", "id": "mostrar_email", "label": "Pedir e-mail para avisar quando abrir", "default": true }
+  ]
+}
+{% endschema %}

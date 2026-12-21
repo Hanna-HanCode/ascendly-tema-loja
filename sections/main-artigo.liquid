@@ -1,0 +1,76 @@
+<article class="pagina pagina--estreita">
+  <header class="cabeca-pagina">
+    <a class="link-seta" href="{{ blog.url }}">{% render 'icone', nome: 'seta-esquerda' %}{{ 'blog.voltar' | t }}</a>
+    <h1 style="margin-top: 1.5rem">{{ article.title | escape }}</h1>
+    <p class="artigo__meta">
+      {{ article.published_at | time_tag: format: 'date' }}
+      {%- if section.settings.mostrar_autor and article.author != blank %} &middot; {{ 'blog.por' | t: autor: article.author }}{% endif -%}
+    </p>
+  </header>
+  {%- if article.image -%}
+    <div class="midia midia--paisagem artigo__capa">
+      {% render 'imagem', imagem: article.image, tamanhos: '(min-width: 760px) 760px, 100vw', carregar: 'eager', alt: article.title %}
+    </div>
+  {%- endif -%}
+  <div class="rte artigo__corpo">{{ article.content }}</div>
+
+  {%- if article.tags.size > 0 -%}
+    <div class="artigo__tags">
+      {%- for tag in article.tags -%}
+        <a href="{{ blog.url }}/tagged/{{ tag | handle }}">{{ tag | escape }}</a>
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+
+  {%- if blog.comments_enabled? -%}
+    <section class="comentarios" aria-labelledby="titulo-comentarios">
+      <h2 id="titulo-comentarios" class="titulo-3">{{ 'blog.comentarios' | t: count: article.comments_count }}</h2>
+      {%- paginate article.comments by 20 -%}
+        {%- for comentario in article.comments -%}
+          <div class="comentario">
+            <div class="rte">{{ comentario.content }}</div>
+            <p class="comentario__autor">{{ comentario.author | escape }} &middot; {{ comentario.created_at | time_tag: format: 'date' }}</p>
+          </div>
+        {%- endfor -%}
+        {% render 'paginacao', paginacao: paginate %}
+      {%- endpaginate -%}
+
+      {%- form 'new_comment', article, class: 'form-grade', id: 'form-comentario' -%}
+        <h3 class="titulo-4" style="margin-top: 2rem">{{ 'blog.comentar' | t }}</h3>
+        {%- if form.posted_successfully? -%}
+          <p class="mensagem" role="status">
+            {%- if blog.moderated? -%}{{ 'blog.comentario_moderacao' | t }}{%- else -%}{{ 'blog.comentario_enviado' | t }}{%- endif -%}
+          </p>
+        {%- elsif form.errors -%}
+          <div class="mensagem mensagem--erro" role="alert">{{ form.errors | default_errors }}</div>
+        {%- endif -%}
+        <div class="form-grade form-grade--2">
+          <div class="campo">
+            <label for="comentario-nome">{{ 'contato.nome' | t }} *</label>
+            <input id="comentario-nome" type="text" name="comment[author]" required value="{{ form.author }}" autocomplete="name">
+          </div>
+          <div class="campo">
+            <label for="comentario-email">{{ 'contato.email' | t }} *</label>
+            <input id="comentario-email" type="email" name="comment[email]" required value="{{ form.email }}" autocomplete="email">
+          </div>
+        </div>
+        <div class="campo">
+          <label for="comentario-texto">{{ 'contato.mensagem' | t }} *</label>
+          <textarea id="comentario-texto" name="comment[body]" required>{{ form.body }}</textarea>
+        </div>
+        <div><button type="submit" class="botao">{{ 'contato.enviar' | t }}</button></div>
+      {%- endform -%}
+    </section>
+  {%- endif -%}
+</article>
+
+{% schema %}
+{
+  "name": "Artigo",
+  "tag": "section",
+  "class": "secao secao-main-artigo",
+  "settings": [
+    { "type": "checkbox", "id": "mostrar_autor", "label": "Mostrar o autor", "default": false }
+  ]
+}
+{% endschema %}

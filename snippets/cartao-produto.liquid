@@ -1,0 +1,44 @@
+{%- comment -%}
+  Cartão de produto das listas. Parâmetros: produto (pode vir vazio para o exemplo do editor),
+  tamanhos (sizes da imagem), carregar, titulo_tag ('h3' padrão; 'h2' onde não há h2 acima).
+{%- endcomment -%}
+{%- liquid
+  case settings.proporcao_imagem
+    when 'retrato'
+      assign classe_midia = 'midia midia--retrato'
+    when 'original'
+      assign classe_midia = 'midia midia--quadrada'
+    else
+      assign classe_midia = 'midia midia--quadrada'
+  endcase
+  assign tag = titulo_tag | default: 'h3'
+  assign tamanhos_cartao = tamanhos | default: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw'
+-%}
+<div class="cartao-produto">
+  <div class="cartao-produto__midia">
+    {%- if produto != blank -%}
+      {%- if produto.available == false -%}
+        <span class="cartao-produto__selo cartao-produto__selo--esgotado">{{ 'produto.esgotado' | t }}</span>
+      {%- elsif produto.compare_at_price > produto.price -%}
+        <span class="cartao-produto__selo">{{ 'produto.promo' | t }}</span>
+      {%- endif -%}
+      <div class="{{ classe_midia }}"{% if settings.proporcao_imagem == 'original' and produto.featured_media %} style="aspect-ratio: {{ produto.featured_media.aspect_ratio }}"{% endif %}>
+        {% render 'imagem', imagem: produto.featured_media, tamanhos: tamanhos_cartao, carregar: carregar, alt: produto.title, placeholder: 'product-1' %}
+        {%- if settings.mostrar_segunda_foto and produto.media[1] != blank -%}
+          {% render 'imagem', imagem: produto.media[1], tamanhos: tamanhos_cartao, classe: 'cartao-produto__foto-2', alt: '' %}
+        {%- endif -%}
+      </div>
+    {%- else -%}
+      <div class="{{ classe_midia }}">{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}</div>
+    {%- endif -%}
+  </div>
+  <div class="cartao-produto__info">
+    {%- if produto != blank -%}
+      <{{ tag }} class="cartao-produto__titulo"><a class="cartao-produto__link" href="{{ produto.url }}">{{ produto.title | escape }}</a></{{ tag }}>
+      {% render 'preco', produto: produto %}
+    {%- else -%}
+      <{{ tag }} class="cartao-produto__titulo">{{ 'secoes.vazio.produto_exemplo' | t }}</{{ tag }}>
+      <div class="preco"><span class="preco__atual">{{ 9990 | money }}</span></div>
+    {%- endif -%}
+  </div>
+</div>

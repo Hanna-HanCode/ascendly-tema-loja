@@ -1,18 +1,54 @@
 <!doctype html>
-<html lang="{{ request.locale.iso_code }}">
+<html class="sem-js" lang="{{ request.locale.iso_code }}">
   <head>
     <meta charset="utf-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{{ page_title }}{% unless page_title contains shop.name %} | {{ shop.name }}{% endunless %}</title>
+    <meta name="theme-color" content="{{ settings.cor_fundo }}">
+    <link rel="canonical" href="{{ canonical_url }}">
+    <link rel="preconnect" href="https://cdn.shopify.com" crossorigin>
+    <link rel="preconnect" href="https://fonts.shopifycdn.com" crossorigin>
+
+    {%- if settings.favicon != blank -%}
+      <link rel="icon" type="image/png" href="{{ settings.favicon | image_url: width: 64, height: 64 }}">
+      <link rel="apple-touch-icon" href="{{ settings.favicon | image_url: width: 180, height: 180 }}">
+    {%- endif -%}
+
+    <title>
+      {{ page_title }}
+      {%- if current_tags %} &ndash; {{ 'geral.marcados_com' | t: tags: current_tags.first }}{% endif -%}
+      {%- if current_page != 1 %} &ndash; {{ 'geral.pagina' | t: page: current_page }}{% endif -%}
+      {%- unless page_title contains shop.name %} &ndash; {{ shop.name }}{% endunless -%}
+    </title>
+
     {%- if page_description -%}
       <meta name="description" content="{{ page_description | escape }}">
     {%- endif -%}
-    <link rel="canonical" href="{{ canonical_url }}">
+
+    {% render 'meta-social' %}
+    {% render 'variaveis-css' %}
+
+    {{ settings.fonte_texto | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+    {{ settings.fonte_titulo | font_url | preload_tag: as: 'font', type: 'font/woff2', crossorigin: true }}
+
+    {{ 'tema.css' | asset_url | stylesheet_tag: preload: true }}
+    <script src="{{ 'tema.js' | asset_url }}" defer="defer"></script>
+    <script>document.documentElement.classList.replace('sem-js', 'com-js');</script>
+
     {{ content_for_header }}
   </head>
-  <body>
-    <main id="conteudo" role="main">
+
+  <body class="modelo-{{ template.name | handle }}{% if template.suffix %} modelo-{{ template.suffix | handle }}{% endif %}">
+    <a class="pular-link visualmente-oculto" href="#conteudo">{{ 'geral.pular_para_conteudo' | t }}</a>
+
+    {% sections 'header-group' %}
+
+    <main id="conteudo" class="conteudo" role="main" tabindex="-1">
       {{ content_for_layout }}
     </main>
+
+    {% sections 'footer-group' %}
+
+    <div class="aviso-carrinho" role="status" aria-live="polite" data-aviso-carrinho hidden></div>
   </body>
 </html>

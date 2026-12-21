@@ -1,0 +1,42 @@
+{%- assign s = section.settings -%}
+<section class="secao{% if s.fundo == 'apoio' %} secao--apoio{% endif %}">
+  <div class="pagina">
+    <div class="newsletter">
+      {%- if s.titulo != blank -%}<h2 class="titulo-2">{{ s.titulo | escape }}</h2>{%- endif -%}
+      {%- if s.texto != blank -%}<div class="rte texto-suave">{{ s.texto }}</div>{%- endif -%}
+      {%- form 'customer', class: 'newsletter__form', id: 'newsletter-form' -%}
+        <input type="hidden" name="contact[tags]" value="newsletter">
+        {%- if form.posted_successfully? -%}
+          <p class="mensagem" role="status">{{ 'newsletter.obrigado' | t }}</p>
+        {%- else -%}
+          <label class="visualmente-oculto" for="newsletter-email-{{ section.id }}">{{ 'newsletter.email' | t }}</label>
+          <input id="newsletter-email-{{ section.id }}" type="email" name="contact[email]" required autocomplete="email" placeholder="{{ 'newsletter.email' | t }}"{% if form.errors %} aria-invalid="true" aria-describedby="newsletter-erro-{{ section.id }}"{% endif %}>
+          <button type="submit" class="botao">{{ 'newsletter.assinar' | t }}</button>
+        {%- endif -%}
+        {%- if form.errors -%}
+          <p class="produto__erro" id="newsletter-erro-{{ section.id }}">{{ form.errors.translated_fields.email | capitalize }} {{ form.errors.messages.email }}</p>
+        {%- endif -%}
+      {%- endform -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Newsletter",
+  "tag": "div",
+  "class": "secao-newsletter",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Receba as novidades" },
+    { "type": "richtext", "id": "texto", "label": "Texto", "default": "<p>Lançamentos e ofertas direto no seu e-mail.</p>" },
+    {
+      "type": "select", "id": "fundo", "label": "Fundo",
+      "options": [ { "value": "normal", "label": "Cor de fundo" }, { "value": "apoio", "label": "Cor de apoio" } ],
+      "default": "apoio"
+    }
+  ],
+  "presets": [
+    { "name": "Newsletter" }
+  ]
+}
+{% endschema %}

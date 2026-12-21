@@ -1,0 +1,37 @@
+<div class="pagina">
+  <header class="cabeca-pagina"><h1>{{ blog.title | escape }}</h1></header>
+  {%- paginate blog.articles by 12 -%}
+    {%- if blog.articles.size > 0 -%}
+      <ul class="grade-artigos" role="list">
+        {%- for artigo in blog.articles -%}
+          <li class="cartao-artigo">
+            {%- if artigo.image -%}
+              <div class="midia midia--paisagem">
+                {% render 'imagem', imagem: artigo.image, tamanhos: '(min-width: 990px) 33vw, (min-width: 750px) 50vw, 100vw', alt: artigo.title %}
+              </div>
+            {%- endif -%}
+            <p class="cartao-artigo__data">{{ artigo.published_at | time_tag: format: 'date' }}</p>
+            <h2 class="cartao-artigo__titulo"><a href="{{ artigo.url }}">{{ artigo.title | escape }}</a></h2>
+            {%- if artigo.excerpt != blank -%}
+              <p class="texto-suave">{{ artigo.excerpt | strip_html | truncatewords: 26 }}</p>
+            {%- else -%}
+              <p class="texto-suave">{{ artigo.content | strip_html | truncatewords: 26 }}</p>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="vazio">{{ 'blog.vazio' | t }}</p>
+    {%- endif -%}
+    {% render 'paginacao', paginacao: paginate %}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Blog",
+  "tag": "section",
+  "class": "secao secao-main-blog",
+  "settings": []
+}
+{% endschema %}

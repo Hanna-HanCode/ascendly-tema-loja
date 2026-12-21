@@ -1,0 +1,111 @@
+{%- liquid
+  assign s = section.settings
+  assign total = section.blocks.size
+  if total == 0
+    assign total = 3
+  endif
+  if total > 6
+    assign total = 6
+  endif
+  case total
+    when 2
+      assign tamanhos = '(min-width: 750px) 50vw, 50vw'
+    when 4
+      assign tamanhos = '(min-width: 750px) 25vw, 50vw'
+    else
+      assign tamanhos = '(min-width: 750px) 33vw, 50vw'
+  endcase
+  assign tem_colecao = false
+  for bloco in section.blocks
+    if bloco.settings.colecao != blank
+      assign tem_colecao = true
+    endif
+  endfor
+  if s.formato == 'retrato'
+    assign classe_midia = 'midia midia--retrato'
+  else
+    assign classe_midia = 'midia midia--quadrada'
+  endif
+-%}
+{%- if tem_colecao or request.design_mode -%}
+<section class="secao{% if s.fundo == 'apoio' %} secao--apoio{% endif %}">
+  <div class="pagina">
+    {% render 'topo-secao', sobretitulo: s.sobretitulo, titulo: s.titulo, link: routes.collections_url, link_texto: s.link_texto %}
+
+    {%- if section.blocks.size == 0 and request.design_mode -%}
+      <p class="vazio">{{ 'secoes.vazio.colecoes' | t }}</p>
+    {%- endif -%}
+
+    <ul class="grade-colecoes grade-colecoes--{{ total }}" role="list">
+      {%- for bloco in section.blocks limit: 6 -%}
+        {%- assign colecao = bloco.settings.colecao -%}
+        <li {{ bloco.shopify_attributes }}>
+          {%- if colecao != blank -%}
+            <a class="cartao-colecao" href="{{ colecao.url }}">
+              <div class="{{ classe_midia }}">
+                {%- assign foto = bloco.settings.imagem | default: colecao.featured_image | default: colecao.products.first.featured_media -%}
+                {% render 'imagem', imagem: foto, tamanhos: tamanhos, alt: colecao.title, placeholder: 'collection-1' %}
+              </div>
+              <span class="cartao-colecao__nome">{{ colecao.title | escape }}{% render 'icone', nome: 'seta' %}</span>
+            </a>
+          {%- elsif request.design_mode -%}
+            <div class="cartao-colecao">
+              <div class="{{ classe_midia }}">{{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}</div>
+              <span class="cartao-colecao__nome">{{ 'secoes.vazio.colecao' | t }}</span>
+            </div>
+          {%- endif -%}
+        </li>
+      {%- else -%}
+        {%- for i in (1..3) -%}
+          <li>
+            <div class="cartao-colecao">
+              <div class="{{ classe_midia }}">{{ 'collection-1' | placeholder_svg_tag: 'placeholder' }}</div>
+              <span class="cartao-colecao__nome">{{ 'secoes.vazio.colecao' | t }}</span>
+            </div>
+          </li>
+        {%- endfor -%}
+      {%- endfor -%}
+    </ul>
+  </div>
+</section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Grade de coleções",
+  "tag": "div",
+  "class": "secao-grade-colecoes",
+  "max_blocks": 6,
+  "settings": [
+    { "type": "text", "id": "sobretitulo", "label": "Sobretítulo (opcional)" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Compre por categoria" },
+    { "type": "text", "id": "link_texto", "label": "Texto do link para todas as coleções", "default": "Ver todas" },
+    {
+      "type": "select", "id": "formato", "label": "Formato das fotos",
+      "options": [ { "value": "quadrada", "label": "Quadrada" }, { "value": "retrato", "label": "Retrato" } ],
+      "default": "retrato"
+    },
+    {
+      "type": "select", "id": "fundo", "label": "Fundo",
+      "options": [ { "value": "normal", "label": "Cor de fundo" }, { "value": "apoio", "label": "Cor de apoio" } ],
+      "default": "normal"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "colecao",
+      "name": "Coleção",
+      "settings": [
+        { "type": "collection", "id": "colecao", "label": "Coleção" },
+        { "type": "image_picker", "id": "imagem", "label": "Foto (opcional)", "info": "Vazio usa a foto da coleção ou do primeiro produto." }
+      ]
+    }
+  ],
+  "presets": [
+    {
+      "name": "Grade de coleções",
+      "blocks": [ { "type": "colecao" }, { "type": "colecao" }, { "type": "colecao" } ]
+    }
+  ]
+}
+{% endschema %}

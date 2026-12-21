@@ -5,8 +5,14 @@
   "type": "module",
   "description": "Tema Ascendly: tema Online Store 2.0 das lojas lançadas pelo Ascendly",
   "scripts": {
-    "checar": "node scripts/checar-sem-html-livre.mjs && node scripts/checar-cores-fixas.mjs && shopify theme check",
+    "checar": "node scripts/checar-sem-html-livre.mjs && node scripts/checar-cores-fixas.mjs && node scripts/checar-ranges.mjs && shopify theme check",
     "testar": "node --test scripts/testes/checagens.test.mjs"
   },
-  "engines": { "node": ">=20" }
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "lighthouse": "^13.9.1",
+    "playwright-core": "^1.66.1"
+  }
 }

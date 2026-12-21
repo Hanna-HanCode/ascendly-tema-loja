@@ -1,0 +1,35 @@
+<section class="secao" data-relacionados>
+  <div class="pagina">
+    {%- if recommendations.performed? and recommendations.products_count > 0 -%}
+      {% render 'topo-secao', titulo: section.settings.titulo %}
+      <ul class="grade-produtos grade-produtos--4" role="list">
+        {%- for produto in recommendations.products limit: 4 -%}
+          <li>{% render 'cartao-produto', produto: produto %}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</section>
+{%- unless recommendations.performed? -%}
+  <script>
+    (() => {
+      const alvo = document.currentScript.previousElementSibling;
+      const url = '{{ routes.product_recommendations_url }}?section_id={{ section.id }}&product_id={{ product.id }}&limit=4';
+      fetch(url).then((r) => r.text()).then((html) => {
+        const novo = new DOMParser().parseFromString(html, 'text/html').querySelector('[data-relacionados]');
+        if (novo && novo.querySelector('li')) alvo.replaceWith(novo);
+      }).catch(() => {});
+    })();
+  </script>
+{%- endunless -%}
+
+{% schema %}
+{
+  "name": "Produtos relacionados",
+  "tag": "div",
+  "class": "secao-relacionados",
+  "settings": [
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Você também pode gostar" }
+  ]
+}
+{% endschema %}

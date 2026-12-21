@@ -1,0 +1,125 @@
+{%- liquid
+  assign s = section.settings
+  assign por_pagina = s.por_pagina
+-%}
+<div class="pagina">
+  <header class="cabeca-pagina">
+    <h1>{{ collection.title | escape }}</h1>
+    {%- if s.mostrar_descricao and collection.description != blank -%}
+      <div class="cabeca-pagina__descricao rte">{{ collection.description }}</div>
+    {%- endif -%}
+  </header>
+
+  {%- paginate collection.products by por_pagina -%}
+    <form class="barra-lista" action="{{ collection.url }}" method="get">
+      {%- if s.filtros and collection.filters.size > 0 -%}
+        <div class="filtros">
+          {%- for filtro in collection.filters -%}
+            <details>
+              <summary>{{ filtro.label | escape }}{% render 'icone', nome: 'mais' %}</summary>
+              <div class="filtros__painel">
+                {%- case filtro.type -%}
+                  {%- when 'price_range' -%}
+                    <div class="filtros__preco">
+                      <div class="campo">
+                        <label for="preco-min-{{ forloop.index }}">{{ 'colecao.de' | t }}</label>
+                        <input id="preco-min-{{ forloop.index }}" type="number" name="{{ filtro.min_value.param_name }}" value="{{ filtro.min_value.value | money_without_currency | replace: ',', '' }}" min="0" placeholder="0">
+                      </div>
+                      <div class="campo">
+                        <label for="preco-max-{{ forloop.index }}">{{ 'colecao.ate' | t }}</label>
+                        <input id="preco-max-{{ forloop.index }}" type="number" name="{{ filtro.max_value.param_name }}" value="{{ filtro.max_value.value | money_without_currency | replace: ',', '' }}" min="0" placeholder="{{ filtro.range_max | money_without_currency | replace: ',', '' }}">
+                      </div>
+                    </div>
+                  {%- else -%}
+                    {%- for valor in filtro.values -%}
+                      <label class="filtros__opcao">
+                        <input type="checkbox" name="{{ valor.param_name }}" value="{{ valor.value }}"{% if valor.active %} checked{% endif %}{% if valor.count == 0 and valor.active == false %} disabled{% endif %}>
+                        {{ valor.label | escape }} ({{ valor.count }})
+                      </label>
+                    {%- endfor -%}
+                {%- endcase -%}
+                <button type="submit" class="botao">{{ 'colecao.aplicar' | t }}</button>
+              </div>
+            </details>
+          {%- endfor -%}
+        </div>
+      {%- else -%}
+        <p>{{ 'colecao.produtos' | t: count: collection.products_count }}</p>
+      {%- endif -%}
+
+      <div class="barra-lista__ordem">
+        <label for="ordenar">{{ 'colecao.ordenar' | t }}</label>
+        {%- assign ordem = collection.sort_by | default: collection.default_sort_by -%}
+        <select id="ordenar" name="sort_by" data-ordenar>
+          {%- for opcao in collection.sort_options -%}
+            <option value="{{ opcao.value }}"{% if opcao.value == ordem %} selected{% endif %}>{{ opcao.name | escape }}</option>
+          {%- endfor -%}
+        </select>
+        <noscript><button type="submit" class="botao botao--contorno">{{ 'colecao.aplicar' | t }}</button></noscript>
+      </div>
+    </form>
+
+    {%- liquid
+      assign ativos = 0
+      for filtro in collection.filters
+        assign ativos = ativos | plus: filtro.active_values.size
+        if filtro.min_value.value != nil or filtro.max_value.value != nil
+          assign ativos = ativos | plus: 1
+        endif
+      endfor
+    -%}
+    {%- if ativos > 0 -%}
+      <div class="filtros__ativos">
+        {%- for filtro in collection.filters -%}
+          {%- for valor in filtro.active_values -%}
+            <a class="filtros__ativo" href="{{ valor.url_to_remove }}" aria-label="{{ 'colecao.remover_filtro' | t: filtro: valor.label }}">{{ valor.label | escape }}{% render 'icone', nome: 'fechar' %}</a>
+          {%- endfor -%}
+          {%- if filtro.type == 'price_range' and filtro.url_to_remove and ativos > 0 -%}
+            {%- if filtro.min_value.value != nil or filtro.max_value.value != nil -%}
+              <a class="filtros__ativo" href="{{ filtro.url_to_remove }}">{{ filtro.label | escape }}{% render 'icone', nome: 'fechar' %}</a>
+            {%- endif -%}
+          {%- endif -%}
+        {%- endfor -%}
+        <a class="filtros__ativo" href="{{ collection.url }}?sort_by={{ collection.sort_by }}">{{ 'colecao.limpar' | t }}</a>
+      </div>
+    {%- endif -%}
+
+    {%- if collection.products.size > 0 -%}
+      <ul class="grade-produtos{% if s.colunas == '4' %} grade-produtos--4{% endif %}" role="list">
+        {%- for produto in collection.products -%}
+          {%- liquid
+            assign carregar = 'lazy'
+            if forloop.index <= 4
+              assign carregar = 'eager'
+            endif
+          -%}
+          <li>{% render 'cartao-produto', produto: produto, carregar: carregar, titulo_tag: 'h2' %}</li>
+        {%- endfor -%}
+      </ul>
+    {%- else -%}
+      <p class="vazio">
+        {%- if ativos > 0 -%}{{ 'colecao.vazia' | t }}{%- else -%}{{ 'secoes.vazio.colecao_sem_produtos' | t }}{%- endif -%}
+      </p>
+    {%- endif -%}
+
+    {% render 'paginacao', paginacao: paginate %}
+  {%- endpaginate -%}
+</div>
+
+{% schema %}
+{
+  "name": "Coleção",
+  "tag": "section",
+  "class": "secao secao-main-colecao",
+  "settings": [
+    { "type": "checkbox", "id": "mostrar_descricao", "label": "Mostrar a descrição da coleção", "default": true },
+    { "type": "checkbox", "id": "filtros", "label": "Mostrar filtros", "default": true },
+    { "type": "range", "id": "por_pagina", "label": "Produtos por página", "min": 8, "max": 48, "step": 4, "default": 24 },
+    {
+      "type": "select", "id": "colunas", "label": "Colunas no computador",
+      "options": [ { "value": "3", "label": "3" }, { "value": "4", "label": "4" } ],
+      "default": "4"
+    }
+  ]
+}
+{% endschema %}

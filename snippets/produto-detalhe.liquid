@@ -1,0 +1,154 @@
+{%- comment -%}
+  Galeria + informações + formulário de compra. Usado na página de produto e na seção "Produto em destaque".
+  Parâmetros: produto, secao (a seção que chamou), titulo_tag ('h1' na página de produto), mostrar_descricao,
+  mostrar_selos, atualizar_url (true só na página de produto), carregar.
+{%- endcomment -%}
+{%- liquid
+  assign variante = produto.selected_or_first_available_variant
+  assign id_form = 'produto-form-' | append: secao.id
+  assign tag_titulo = titulo_tag | default: 'h2'
+  assign midia_ativa = variante.featured_media | default: produto.featured_media
+  assign carregar_principal = carregar | default: 'lazy'
+-%}
+<div class="produto" data-produto data-atualizar-url="{% if atualizar_url %}sim{% else %}nao{% endif %}">
+  <div class="produto__galeria" aria-label="{{ 'produto.galeria' | t }}" role="region">
+    <div class="produto__principal" data-midia-principal>
+      {%- for midia in produto.media -%}
+        <div class="midia midia--quadrada" data-midia-id="{{ midia.id }}"{% unless midia.id == midia_ativa.id %} hidden{% endunless %}>
+          {%- case midia.media_type -%}
+            {%- when 'image' -%}
+              {%- liquid
+                assign carregar_esta = 'lazy'
+                if midia.id == midia_ativa.id
+                  assign carregar_esta = carregar_principal
+                endif
+                assign alt_midia = midia.alt | default: produto.title
+              -%}
+              {% render 'imagem', imagem: midia, tamanhos: '(min-width: 990px) 55vw, 100vw', carregar: carregar_esta, alt: alt_midia %}
+            {%- when 'video' -%}
+              {{ midia | video_tag: controls: true, preload: 'none' }}
+            {%- when 'external_video' -%}
+              {{ midia | external_video_tag }}
+            {%- else -%}
+              {{ midia | media_tag }}
+          {%- endcase -%}
+        </div>
+      {%- else -%}
+        <div class="midia midia--quadrada">{{ 'product-1' | placeholder_svg_tag: 'placeholder' }}</div>
+      {%- endfor -%}
+    </div>
+    {%- if produto.media.size > 1 -%}
+      <ul class="produto__miniaturas" role="list">
+        {%- for midia in produto.media -%}
+          <li>
+            <button type="button" class="produto__miniatura" data-miniatura="{{ midia.id }}" aria-current="{% if midia.id == midia_ativa.id %}true{% else %}false{% endif %}" aria-label="{{ 'produto.foto' | t: numero: forloop.index }}">
+              {{ midia.preview_image | image_url: width: 160 | image_tag: loading: 'lazy', alt: '' }}
+            </button>
+          </li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+
+  <div class="produto__info">
+    <div>
+      <{{ tag_titulo }} class="produto__titulo titulo-2">{{ produto.title | escape }}</{{ tag_titulo }}>
+    </div>
+    <div class="produto__preco" data-produto-preco>{% render 'preco', produto: produto, variante: variante %}</div>
+
+    {%- form 'product', produto, id: id_form, class: 'produto__form', data-produto-form: '', novalidate: 'novalidate' -%}
+      <input type="hidden" name="id" value="{{ variante.id }}" disabled data-com-js>
+
+      {%- unless produto.has_only_default_variant -%}
+        {%- for opcao in produto.options_with_values -%}
+          <fieldset class="produto__opcao" data-opcao>
+            <legend>{{ opcao.name | escape }}</legend>
+            <div class="produto__valores">
+              {%- for valor in opcao.values -%}
+                <label class="produto__valor">
+                  <input type="radio" name="opcao-{{ secao.id }}-{{ forloop.parentloop.index }}" value="{{ valor | escape }}"{% if opcao.selected_value == valor %} checked{% endif %}>
+                  <span>{{ valor | escape }}</span>
+                </label>
+              {%- endfor -%}
+            </div>
+          </fieldset>
+        {%- endfor -%}
+        <div class="produto__sem-js campo">
+          <label for="variante-{{ secao.id }}">{{ produto.options | join: ' / ' | escape }}</label>
+          <select id="variante-{{ secao.id }}" name="id" data-sem-js>
+            {%- for v in produto.variants -%}
+              <option value="{{ v.id }}"{% if v.id == variante.id %} selected{% endif %}{% unless v.available %} disabled{% endunless %}>
+                {{ v.title | escape }} - {{ v.price | money | strip_html }}{% unless v.available %} ({{ 'produto.esgotado' | t }}){% endunless %}
+              </option>
+            {%- endfor -%}
+          </select>
+        </div>
+      {%- else -%}
+        <input type="hidden" name="id" value="{{ variante.id }}" data-sem-js>
+      {%- endunless -%}
+
+      <div class="campo">
+        <label for="quantidade-{{ secao.id }}">{{ 'produto.quantidade' | t }}</label>
+        <div class="quantidade">
+          <button type="button" data-quantidade-passo="-1" aria-label="{{ 'produto.diminuir' | t }}">{% render 'icone', nome: 'menos' %}</button>
+          <input id="quantidade-{{ secao.id }}" type="number" name="quantity" value="1" min="1" inputmode="numeric">
+          <button type="button" data-quantidade-passo="1" aria-label="{{ 'produto.aumentar' | t }}">{% render 'icone', nome: 'mais' %}</button>
+        </div>
+      </div>
+
+      <div class="produto__acoes">
+        <button type="submit" name="add" class="botao botao--largo" data-botao-comprar{% unless variante.available %} disabled{% endunless %}>
+          {%- if variante.available -%}{{ 'produto.comprar' | t }}{%- else -%}{{ 'produto.esgotado' | t }}{%- endif -%}
+        </button>
+        {%- if mostrar_pagamento_rapido -%}{{ form | payment_button }}{%- endif -%}
+        <p class="produto__erro" role="alert" data-produto-erro hidden></p>
+      </div>
+    {%- endform -%}
+
+    {%- if mostrar_selos and secao.settings.selos_texto != blank -%}
+      <ul class="produto__selos" role="list">
+        {%- assign selos = secao.settings.selos_texto | newline_to_br | split: '<br />' -%}
+        {%- for selo in selos -%}
+          {%- assign selo_limpo = selo | strip -%}
+          {%- if selo_limpo != blank -%}
+            <li class="produto__selo">{% render 'icone', nome: 'check' %}<span>{{ selo_limpo | escape }}</span></li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+
+    {%- if mostrar_descricao and produto.description != blank -%}
+      <div class="produto__descricao rte">{{ produto.description }}</div>
+    {%- elsif mostrar_link_produto -%}
+      <a class="link-seta" href="{{ produto.url }}">{{ 'produto.ver_produto' | t }}{% render 'icone', nome: 'seta' %}</a>
+    {%- endif -%}
+
+    {{- bloco_extra -}}
+  </div>
+
+  <script type="application/json" data-produto-json>
+    {
+      "textos": {
+        "comprar": {{ 'produto.comprar' | t | json }},
+        "esgotado": {{ 'produto.esgotado' | t | json }},
+        "indisponivel": {{ 'produto.indisponivel' | t | json }},
+        "adicionado": {{ 'produto.adicionado' | t | json }},
+        "ver_carrinho": {{ 'produto.ver_carrinho' | t | json }},
+        "erro": {{ 'produto.erro' | t | json }},
+        "url_carrinho": {{ routes.cart_url | json }}
+      },
+      "variantes": [
+        {%- for v in produto.variants -%}
+          {%- capture preco_html -%}{% render 'preco', produto: produto, variante: v %}{%- endcapture -%}
+          {
+            "id": {{ v.id }},
+            "opcoes": {{ v.options | json }},
+            "disponivel": {{ v.available | json }},
+            "midia_id": {{ v.featured_media.id | default: 'null' }},
+            "preco_html": {{ preco_html | strip | json }}
+          }{% unless forloop.last %},{% endunless %}
+        {%- endfor -%}
+      ]
+    }
+  </script>
+</div>

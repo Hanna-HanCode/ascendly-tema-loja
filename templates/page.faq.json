@@ -1,0 +1,16 @@
+{
+  "sections": {
+    "main": { "type": "main-pagina", "settings": {} },
+    "perguntas": {
+      "type": "faq",
+      "blocks": {
+        "p1": { "type": "pergunta", "settings": { "pergunta": "Qual o prazo de entrega?", "resposta": "<p>Escreva a resposta aqui.</p>" } },
+        "p2": { "type": "pergunta", "settings": { "pergunta": "Como faço uma troca?", "resposta": "<p>Escreva a resposta aqui.</p>" } },
+        "p3": { "type": "pergunta", "settings": { "pergunta": "Quais as formas de pagamento?", "resposta": "<p>Escreva a resposta aqui.</p>" } }
+      },
+      "block_order": ["p1", "p2", "p3"],
+      "settings": { "titulo": "", "fundo": "normal" }
+    }
+  },
+  "order": ["main", "perguntas"]
+}

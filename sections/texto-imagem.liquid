@@ -1,0 +1,58 @@
+{%- assign s = section.settings -%}
+<section class="secao{% if s.fundo == 'apoio' %} secao--apoio{% endif %}">
+  <div class="pagina">
+    <div class="texto-imagem{% if s.lado == 'direita' %} texto-imagem--direita{% endif %}">
+      <div class="texto-imagem__midia">
+        <div class="midia midia--{{ s.formato }}">
+          {% render 'imagem', imagem: s.imagem, tamanhos: '(min-width: 750px) 50vw, 100vw', placeholder: 'lifestyle-2' %}
+        </div>
+      </div>
+      <div class="texto-imagem__texto">
+        {%- if s.sobretitulo != blank -%}<span class="sobretitulo">{{ s.sobretitulo | escape }}</span>{%- endif -%}
+        {%- if s.titulo != blank -%}<h2 class="titulo-2">{{ s.titulo | escape }}</h2>{%- endif -%}
+        {%- if s.texto != blank -%}<div class="rte">{{ s.texto }}</div>{%- endif -%}
+        {%- if s.botao_texto != blank -%}
+          <a class="botao" href="{{ s.botao_link | default: routes.all_products_collection_url }}">{{ s.botao_texto | escape }}</a>
+        {%- endif -%}
+      </div>
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Texto com imagem",
+  "tag": "div",
+  "class": "secao-texto-imagem",
+  "settings": [
+    { "type": "image_picker", "id": "imagem", "label": "Imagem" },
+    {
+      "type": "select", "id": "formato", "label": "Formato da imagem",
+      "options": [
+        { "value": "retrato", "label": "Retrato" },
+        { "value": "quadrada", "label": "Quadrada" },
+        { "value": "paisagem", "label": "Paisagem" }
+      ],
+      "default": "retrato"
+    },
+    {
+      "type": "select", "id": "lado", "label": "Imagem do lado",
+      "options": [ { "value": "esquerda", "label": "Esquerdo" }, { "value": "direita", "label": "Direito" } ],
+      "default": "esquerda"
+    },
+    { "type": "text", "id": "sobretitulo", "label": "Sobretítulo (opcional)" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Nossa história" },
+    { "type": "richtext", "id": "texto", "label": "Texto", "default": "<p>Conte quem está por trás da loja e o cuidado com cada produto.</p>" },
+    { "type": "text", "id": "botao_texto", "label": "Texto do botão (opcional)" },
+    { "type": "url", "id": "botao_link", "label": "Link do botão" },
+    {
+      "type": "select", "id": "fundo", "label": "Fundo",
+      "options": [ { "value": "normal", "label": "Cor de fundo" }, { "value": "apoio", "label": "Cor de apoio" } ],
+      "default": "normal"
+    }
+  ],
+  "presets": [
+    { "name": "Texto com imagem" }
+  ]
+}
+{% endschema %}

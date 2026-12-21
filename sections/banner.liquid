@@ -1,0 +1,83 @@
+{%- liquid
+  assign s = section.settings
+  assign tem_celular = false
+  if s.imagem_celular != blank
+    assign tem_celular = true
+  endif
+  assign carregar = 'lazy'
+  if section.index == 1
+    assign carregar = 'eager'
+  endif
+  assign escurecer = s.escurecer | divided_by: 100.0
+-%}
+<section class="banner banner--{{ s.altura }}{% if s.alinhamento == 'centro' %} banner--centro{% endif %}{% if tem_celular %} banner--tem-celular{% endif %}" style="--banner-escurecer: {{ escurecer }}">
+  <div class="banner__midia">
+    {%- if s.imagem != blank -%}
+      {% render 'imagem', imagem: s.imagem, tamanhos: '100vw', carregar: carregar, classe: 'banner__img-computador', alt: s.imagem.alt %}
+      {%- if tem_celular -%}
+        {% render 'imagem', imagem: s.imagem_celular, tamanhos: '100vw', carregar: carregar, classe: 'banner__img-celular', larguras: '375, 550, 750, 1100', alt: s.imagem_celular.alt %}
+      {%- endif -%}
+    {%- else -%}
+      {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}
+    {%- endif -%}
+  </div>
+  <div class="pagina banner__conteudo">
+    <div class="banner__texto">
+      {%- if s.titulo != blank -%}
+        <h2 class="banner__titulo titulo-1">{{ s.titulo | escape }}</h2>
+      {%- endif -%}
+      {%- if s.subtitulo != blank -%}
+        <p class="banner__subtitulo">{{ s.subtitulo | escape }}</p>
+      {%- endif -%}
+      {%- if s.botao_texto != blank or s.botao_2_texto != blank -%}
+        <div class="banner__botoes">
+          {%- if s.botao_texto != blank -%}
+            <a class="botao" href="{{ s.botao_link | default: routes.all_products_collection_url }}">{{ s.botao_texto | escape }}</a>
+          {%- endif -%}
+          {%- if s.botao_2_texto != blank -%}
+            <a class="botao botao--contorno" href="{{ s.botao_2_link | default: routes.collections_url }}">{{ s.botao_2_texto | escape }}</a>
+          {%- endif -%}
+        </div>
+      {%- endif -%}
+    </div>
+  </div>
+</section>
+
+{% schema %}
+{
+  "name": "Banner principal",
+  "tag": "div",
+  "class": "secao-banner",
+  "settings": [
+    { "type": "image_picker", "id": "imagem", "label": "Imagem do computador", "info": "Horizontal, de pelo menos 2000 px de largura." },
+    { "type": "image_picker", "id": "imagem_celular", "label": "Imagem do celular (opcional)", "info": "Vertical. Sem ela, o celular usa a imagem do computador." },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Feito para o seu dia a dia" },
+    { "type": "text", "id": "subtitulo", "label": "Subtítulo", "default": "Conheça a coleção nova." },
+    { "type": "text", "id": "botao_texto", "label": "Texto do botão", "default": "Ver produtos" },
+    { "type": "url", "id": "botao_link", "label": "Link do botão" },
+    { "type": "text", "id": "botao_2_texto", "label": "Texto do segundo botão (opcional)" },
+    { "type": "url", "id": "botao_2_link", "label": "Link do segundo botão" },
+    {
+      "type": "select", "id": "altura", "label": "Altura",
+      "options": [
+        { "value": "pequeno", "label": "Baixa" },
+        { "value": "medio", "label": "Média" },
+        { "value": "grande", "label": "Alta" }
+      ],
+      "default": "grande"
+    },
+    {
+      "type": "select", "id": "alinhamento", "label": "Posição do texto",
+      "options": [
+        { "value": "esquerda", "label": "Embaixo, à esquerda" },
+        { "value": "centro", "label": "No centro" }
+      ],
+      "default": "esquerda"
+    },
+    { "type": "range", "id": "escurecer", "label": "Escurecer a imagem", "info": "Deixa o texto legível sobre fotos claras.", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 40 }
+  ],
+  "presets": [
+    { "name": "Banner principal" }
+  ]
+}
+{% endschema %}

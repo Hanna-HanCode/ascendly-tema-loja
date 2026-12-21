@@ -1,0 +1,76 @@
+{%- capture extra -%}
+  {%- if section.blocks.size > 0 -%}
+    <div class="dobras">
+      {%- for bloco in section.blocks -%}
+        {%- case bloco.type -%}
+          {%- when 'dobra' -%}
+            {%- if bloco.settings.titulo != blank and bloco.settings.conteudo != blank -%}
+              <details class="dobra" {{ bloco.shopify_attributes }}>
+                <summary>{{ bloco.settings.titulo | escape }}{% render 'icone', nome: 'mais' %}</summary>
+                <div class="dobra__conteudo rte">{{ bloco.settings.conteudo }}</div>
+              </details>
+            {%- endif -%}
+          {%- when 'pagina' -%}
+            {%- if bloco.settings.pagina != blank -%}
+              <details class="dobra" {{ bloco.shopify_attributes }}>
+                <summary>{{ bloco.settings.titulo | default: bloco.settings.pagina.title | escape }}{% render 'icone', nome: 'mais' %}</summary>
+                <div class="dobra__conteudo rte">{{ bloco.settings.pagina.content }}</div>
+              </details>
+            {%- endif -%}
+        {%- endcase -%}
+      {%- endfor -%}
+    </div>
+  {%- endif -%}
+{%- endcapture -%}
+<section class="secao secao--produto">
+  <div class="pagina">
+    {% render 'produto-detalhe',
+      produto: product,
+      secao: section,
+      titulo_tag: 'h1',
+      mostrar_descricao: true,
+      mostrar_selos: true,
+      atualizar_url: true,
+      carregar: 'eager',
+      mostrar_pagamento_rapido: section.settings.pagamento_rapido,
+      bloco_extra: extra
+    %}
+  </div>
+</section>
+
+<script type="application/ld+json">
+  {{ product | structured_data }}
+</script>
+
+{% schema %}
+{
+  "name": "Produto",
+  "tag": "div",
+  "class": "secao-main-produto",
+  "settings": [
+    { "type": "checkbox", "id": "pagamento_rapido", "label": "Mostrar botão de pagamento rápido", "default": false },
+    {
+      "type": "textarea", "id": "selos_texto", "label": "Selos de confiança",
+      "info": "Um por linha. Aparecem com um sinal de visto embaixo do botão. Escreva só o que a loja cumpre (frete, troca, prazo)."
+    }
+  ],
+  "blocks": [
+    {
+      "type": "dobra",
+      "name": "Texto que abre e fecha",
+      "settings": [
+        { "type": "text", "id": "titulo", "label": "Título", "default": "Envio e prazos" },
+        { "type": "richtext", "id": "conteudo", "label": "Conteúdo" }
+      ]
+    },
+    {
+      "type": "pagina",
+      "name": "Página que abre e fecha",
+      "settings": [
+        { "type": "page", "id": "pagina", "label": "Página" },
+        { "type": "text", "id": "titulo", "label": "Título (opcional)" }
+      ]
+    }
+  ]
+}
+{% endschema %}

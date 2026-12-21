@@ -6,5 +6,184 @@
     "theme_author": "Ascendly",
     "theme_documentation_url": "https://www.ascendly.com.br",
     "theme_support_url": "https://www.ascendly.com.br"
+  },
+  {
+    "name": "Cores",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "As 5 cores da identidade da loja. Todo o tema usa só estas cores."
+      },
+      {
+        "type": "color",
+        "id": "cor_fundo",
+        "label": "Fundo",
+        "default": "#FAF7F2"
+      },
+      {
+        "type": "color",
+        "id": "cor_texto",
+        "label": "Texto",
+        "default": "#1F1B16"
+      },
+      {
+        "type": "color",
+        "id": "cor_destaque",
+        "label": "Destaque",
+        "info": "Botões principais, links e preço em promoção.",
+        "default": "#8A3B12"
+      },
+      {
+        "type": "color",
+        "id": "cor_destaque_texto",
+        "label": "Texto sobre o destaque",
+        "info": "Cor das letras dentro dos botões principais.",
+        "default": "#FFFFFF"
+      },
+      {
+        "type": "color",
+        "id": "cor_apoio",
+        "label": "Apoio",
+        "info": "Fundo das faixas, cartões e da barra de aviso.",
+        "default": "#E9DFD3"
+      }
+    ]
+  },
+  {
+    "name": "Fontes",
+    "settings": [
+      {
+        "type": "font_picker",
+        "id": "fonte_titulo",
+        "label": "Fonte dos títulos",
+        "default": "playfair_display_n4"
+      },
+      {
+        "type": "font_picker",
+        "id": "fonte_texto",
+        "label": "Fonte do texto",
+        "default": "work_sans_n4"
+      },
+      {
+        "type": "range",
+        "id": "titulo_escala",
+        "label": "Tamanho dos títulos",
+        "min": 90,
+        "max": 130,
+        "step": 5,
+        "unit": "%",
+        "default": 100
+      }
+    ]
+  },
+  {
+    "name": "Logo e favicon",
+    "settings": [
+      {
+        "type": "image_picker",
+        "id": "logo",
+        "label": "Logo"
+      },
+      {
+        "type": "range",
+        "id": "logo_largura",
+        "label": "Largura do logo no computador",
+        "min": 60,
+        "max": 300,
+        "step": 10,
+        "unit": "px",
+        "default": 160
+      },
+      {
+        "type": "image_picker",
+        "id": "favicon",
+        "label": "Favicon",
+        "info": "Quadrado, de pelo menos 32 x 32 px."
+      }
+    ]
+  },
+  {
+    "name": "Formas",
+    "settings": [
+      {
+        "type": "select",
+        "id": "cantos",
+        "label": "Cantos de botões e cartões",
+        "options": [
+          { "value": "reto", "label": "Retos" },
+          { "value": "suave", "label": "Arredondados" },
+          { "value": "pilula", "label": "Bem redondos" }
+        ],
+        "default": "suave"
+      },
+      {
+        "type": "range",
+        "id": "largura_pagina",
+        "label": "Largura máxima da página",
+        "min": 1000,
+        "max": 1600,
+        "step": 20,
+        "unit": "px",
+        "default": 1280
+      }
+    ]
+  },
+  {
+    "name": "Produtos nas listas",
+    "settings": [
+      {
+        "type": "select",
+        "id": "proporcao_imagem",
+        "label": "Formato da foto do produto",
+        "options": [
+          { "value": "quadrada", "label": "Quadrada" },
+          { "value": "retrato", "label": "Retrato" },
+          { "value": "original", "label": "Como a foto foi enviada" }
+        ],
+        "default": "quadrada"
+      },
+      {
+        "type": "checkbox",
+        "id": "mostrar_segunda_foto",
+        "label": "Mostrar a segunda foto ao passar o mouse",
+        "default": true
+      }
+    ]
+  },
+  {
+    "name": "Redes sociais",
+    "settings": [
+      {
+        "type": "text",
+        "id": "rede_instagram",
+        "label": "Instagram",
+        "placeholder": "https://instagram.com/sualoja"
+      },
+      {
+        "type": "text",
+        "id": "rede_facebook",
+        "label": "Facebook",
+        "placeholder": "https://facebook.com/sualoja"
+      },
+      {
+        "type": "text",
+        "id": "rede_tiktok",
+        "label": "TikTok",
+        "placeholder": "https://tiktok.com/@sualoja"
+      },
+      {
+        "type": "text",
+        "id": "rede_youtube",
+        "label": "YouTube",
+        "placeholder": "https://youtube.com/@sualoja"
+      },
+      {
+        "type": "text",
+        "id": "rede_whatsapp",
+        "label": "WhatsApp",
+        "info": "Link completo, por exemplo https://wa.me/5547999999999",
+        "placeholder": "https://wa.me/55..."
+      }
+    ]
   }
 ]

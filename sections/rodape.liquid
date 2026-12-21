@@ -1,0 +1,107 @@
+{%- liquid
+  assign menu = section.settings.menu
+  assign redes = 'instagram,facebook,tiktok,youtube,whatsapp' | split: ','
+  assign tem_rede = false
+  for rede in redes
+    assign chave = 'rede_' | append: rede
+    if settings[chave] != blank
+      assign tem_rede = true
+    endif
+  endfor
+-%}
+<footer class="rodape">
+  <div class="pagina rodape__grade">
+    <div class="rodape__marca">
+      <p class="rodape__nome">{{ shop.name }}</p>
+      {%- if section.settings.texto != blank -%}
+        <div class="rodape__texto rte">{{ section.settings.texto }}</div>
+      {%- endif -%}
+      {%- if tem_rede -%}
+        <ul class="rodape__redes" role="list">
+          {%- for rede in redes -%}
+            {%- assign chave = 'rede_' | append: rede -%}
+            {%- if settings[chave] != blank -%}
+              <li>
+                <a class="botao-icone" href="{{ settings[chave] }}" target="_blank" rel="noopener">
+                  {% render 'icone', nome: rede %}
+                  <span class="visualmente-oculto">{{ 'rodape.rede' | t: rede: rede }}</span>
+                </a>
+              </li>
+            {%- endif -%}
+          {%- endfor -%}
+        </ul>
+      {%- endif -%}
+    </div>
+
+    {%- if menu.links.size > 0 -%}
+      <nav class="rodape__nav" aria-label="{{ 'rodape.menu' | t }}">
+        <p class="rodape__titulo">{{ menu.title | escape }}</p>
+        <ul class="rodape__lista" role="list">
+          {%- for link in menu.links -%}
+            <li><a class="rodape__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- elsif request.design_mode -%}
+      <p class="rodape__vazio">{{ 'secoes.vazio.menu_rodape' | t }}</p>
+    {%- endif -%}
+
+    {%- if section.settings.menu_2.links.size > 0 -%}
+      <nav class="rodape__nav" aria-label="{{ section.settings.menu_2.title | escape }}">
+        <p class="rodape__titulo">{{ section.settings.menu_2.title | escape }}</p>
+        <ul class="rodape__lista" role="list">
+          {%- for link in section.settings.menu_2.links -%}
+            <li><a class="rodape__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+  </div>
+
+  <div class="pagina rodape__base">
+    <p class="rodape__copia">&copy; {{ 'now' | date: '%Y' }} {{ shop.name }}</p>
+    {%- if section.settings.mostrar_pagamentos and shop.enabled_payment_types.size > 0 -%}
+      <ul class="rodape__pagamentos" role="list" aria-label="{{ 'rodape.pagamentos' | t }}">
+        {%- for tipo in shop.enabled_payment_types -%}
+          <li>{{ tipo | payment_type_svg_tag: class: 'icone-pagamento' }}</li>
+        {%- endfor -%}
+      </ul>
+    {%- endif -%}
+  </div>
+</footer>
+
+{% schema %}
+{
+  "name": "Rodapé",
+  "class": "secao-rodape",
+  "enabled_on": { "groups": ["footer"] },
+  "settings": [
+    {
+      "type": "richtext",
+      "id": "texto",
+      "label": "Texto sobre a loja"
+    },
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "footer"
+    },
+    {
+      "type": "link_list",
+      "id": "menu_2",
+      "label": "Segundo menu (opcional)"
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_pagamentos",
+      "label": "Mostrar as formas de pagamento",
+      "default": true
+    },
+    {
+      "type": "paragraph",
+      "content": "Os links das redes sociais ficam em Configurações do tema > Redes sociais."
+    }
+  ]
+}
+{% endschema %}

@@ -1,0 +1,12 @@
+{%- comment -%} Topo das seções: sobretítulo, título e link. Parâmetros: sobretitulo, titulo, link, link_texto, centro, tag {%- endcomment -%}
+{%- if titulo != blank or sobretitulo != blank or link != blank -%}
+  <div class="secao__topo{% if centro %} secao__topo--centro{% endif %}">
+    <div>
+      {%- if sobretitulo != blank -%}<span class="sobretitulo">{{ sobretitulo | escape }}</span>{%- endif -%}
+      {%- if titulo != blank -%}<{{ tag | default: 'h2' }} class="titulo-2">{{ titulo | escape }}</{{ tag | default: 'h2' }}>{%- endif -%}
+    </div>
+    {%- if link != blank and link_texto != blank -%}
+      <a class="link-seta" href="{{ link }}">{{ link_texto | escape }}{% render 'icone', nome: 'seta' %}</a>
+    {%- endif -%}
+  </div>
+{%- endif -%}

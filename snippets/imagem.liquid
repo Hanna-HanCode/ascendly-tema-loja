@@ -1,0 +1,31 @@
+{%- comment -%}
+  Imagem responsiva com srcset (RNF-002). Sem imagem, mostra o desenho de exemplo da Shopify.
+  Parâmetros: imagem, tamanhos (atributo sizes), classe, carregar ('lazy' padrão, 'eager' na primeira dobra),
+  alt (opcional), placeholder (nome do desenho, padrão 'image'), larguras (padrão abaixo).
+{%- endcomment -%}
+{%- liquid
+  assign carregar_img = carregar | default: 'lazy'
+  assign larguras_img = larguras | default: '240, 360, 480, 640, 800, 1000, 1200, 1500, 1800, 2200'
+  assign tamanhos_img = tamanhos | default: '100vw'
+  assign alt_img = alt | default: imagem.alt | default: ''
+  assign prioridade = 'auto'
+  if carregar_img == 'eager'
+    assign prioridade = 'high'
+  endif
+-%}
+{%- if imagem != blank -%}
+  {{
+    imagem
+    | image_url: width: 2200
+    | image_tag:
+      widths: larguras_img,
+      sizes: tamanhos_img,
+      loading: carregar_img,
+      fetchpriority: prioridade,
+      alt: alt_img,
+      class: classe
+  }}
+{%- else -%}
+  {%- assign desenho = placeholder | default: 'image' -%}
+  {{ desenho | placeholder_svg_tag: 'placeholder' }}
+{%- endif -%}

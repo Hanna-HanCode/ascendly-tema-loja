@@ -1,0 +1,150 @@
+{
+  "versao": 1,
+  "descricao": "Lista fechada de pares de fontes (DEC-017, DEC-056). Os handles são da biblioteca de fontes da Shopify (font_picker). Ateliê e Ascendly leem a cópia fixada desta release.",
+  "pares": [
+    {
+      "id": "playfair-worksans",
+      "titulo": {
+        "familia": "Playfair Display",
+        "handle": "playfair_display_n4"
+      },
+      "texto": {
+        "familia": "Work Sans",
+        "handle": "work_sans_n4"
+      },
+      "estilo": "serifa elegante + sem serifa neutra"
+    },
+    {
+      "id": "lora-karla",
+      "titulo": {
+        "familia": "Lora",
+        "handle": "lora_n4"
+      },
+      "texto": {
+        "familia": "Karla",
+        "handle": "karla_n4"
+      },
+      "estilo": "serifa calorosa + sem serifa simpática"
+    },
+    {
+      "id": "cormorant-montserrat",
+      "titulo": {
+        "familia": "Cormorant",
+        "handle": "cormorant_n4"
+      },
+      "texto": {
+        "familia": "Montserrat",
+        "handle": "montserrat_n4"
+      },
+      "estilo": "serifa fina de luxo + sem serifa geométrica"
+    },
+    {
+      "id": "librebaskerville-sourcesans",
+      "titulo": {
+        "familia": "Libre Baskerville",
+        "handle": "libre_baskerville_n4"
+      },
+      "texto": {
+        "familia": "Source Sans Pro",
+        "handle": "source_sans_pro_n4"
+      },
+      "estilo": "serifa clássica + sem serifa de leitura"
+    },
+    {
+      "id": "dmserif-dmsans",
+      "titulo": {
+        "familia": "DM Serif Display",
+        "handle": "dm_serif_display_n4"
+      },
+      "texto": {
+        "familia": "DM Sans",
+        "handle": "dm_sans_n4"
+      },
+      "estilo": "serifa de vitrine + sem serifa limpa"
+    },
+    {
+      "id": "fraunces-inter",
+      "titulo": {
+        "familia": "Fraunces",
+        "handle": "fraunces_n4"
+      },
+      "texto": {
+        "familia": "Inter",
+        "handle": "inter_n4"
+      },
+      "estilo": "serifa com personalidade + sem serifa de interface"
+    },
+    {
+      "id": "archivo-archivo",
+      "titulo": {
+        "familia": "Archivo",
+        "handle": "archivo_n9"
+      },
+      "texto": {
+        "familia": "Archivo",
+        "handle": "archivo_n4"
+      },
+      "estilo": "sem serifa pesada, uma família só"
+    },
+    {
+      "id": "oswald-opensans",
+      "titulo": {
+        "familia": "Oswald",
+        "handle": "oswald_n4"
+      },
+      "texto": {
+        "familia": "Open Sans",
+        "handle": "open_sans_n4"
+      },
+      "estilo": "condensada forte + sem serifa aberta"
+    },
+    {
+      "id": "josefin-nunito",
+      "titulo": {
+        "familia": "Josefin Sans",
+        "handle": "josefin_sans_n4"
+      },
+      "texto": {
+        "familia": "Nunito Sans",
+        "handle": "nunito_sans_n4"
+      },
+      "estilo": "geométrica leve + sem serifa macia"
+    },
+    {
+      "id": "spacegrotesk-ibmplex",
+      "titulo": {
+        "familia": "Space Grotesk",
+        "handle": "space_grotesk_n4"
+      },
+      "texto": {
+        "familia": "IBM Plex Sans",
+        "handle": "ibm_plex_sans_n4"
+      },
+      "estilo": "técnica + sem serifa precisa"
+    },
+    {
+      "id": "poppins-lato",
+      "titulo": {
+        "familia": "Poppins",
+        "handle": "poppins_n4"
+      },
+      "texto": {
+        "familia": "Lato",
+        "handle": "lato_n4"
+      },
+      "estilo": "geométrica redonda + sem serifa amigável"
+    },
+    {
+      "id": "outfit-outfit",
+      "titulo": {
+        "familia": "Outfit",
+        "handle": "outfit_n7"
+      },
+      "texto": {
+        "familia": "Outfit",
+        "handle": "outfit_n4"
+      },
+      "estilo": "geométrica moderna, uma família só"
+    }
+  ]
+}

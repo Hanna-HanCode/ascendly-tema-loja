@@ -1,0 +1,41 @@
+<div class="pagina pagina--estreita">
+  <header class="cabeca-pagina"><h1>{{ page.title | escape }}</h1></header>
+  {%- if page.content != blank -%}<div class="rte" style="margin-bottom: 2.5rem">{{ page.content }}</div>{%- endif -%}
+  {%- form 'contact', id: 'form-contato' -%}
+    {%- if form.posted_successfully? -%}
+      <p class="mensagem" role="status">{% render 'icone', nome: 'check' %}{{ 'contato.enviado' | t }}</p>
+    {%- elsif form.errors -%}
+      <div class="mensagem mensagem--erro" role="alert">{{ form.errors | default_errors }}</div>
+    {%- endif -%}
+    <div class="form-grade form-grade--2">
+      <div class="campo">
+        <label for="contato-nome">{{ 'contato.nome' | t }}</label>
+        <input id="contato-nome" type="text" name="contact[name]" autocomplete="name" value="{{ form.name }}">
+      </div>
+      <div class="campo">
+        <label for="contato-email">{{ 'contato.email' | t }} *</label>
+        <input id="contato-email" type="email" name="contact[email]" autocomplete="email" required value="{{ form.email }}"{% if form.errors contains 'email' %} aria-invalid="true"{% endif %}>
+      </div>
+    </div>
+    <div class="form-grade" style="margin-top: 1rem">
+      <div class="campo">
+        <label for="contato-telefone">{{ 'contato.telefone' | t }}</label>
+        <input id="contato-telefone" type="tel" name="contact[phone]" autocomplete="tel" value="{{ form.phone }}">
+      </div>
+      <div class="campo">
+        <label for="contato-mensagem">{{ 'contato.mensagem' | t }}</label>
+        <textarea id="contato-mensagem" name="contact[body]">{{ form.body }}</textarea>
+      </div>
+      <div><button type="submit" class="botao">{{ 'contato.enviar' | t }}</button></div>
+    </div>
+  {%- endform -%}
+</div>
+
+{% schema %}
+{
+  "name": "Contato",
+  "tag": "section",
+  "class": "secao secao-main-contato",
+  "settings": []
+}
+{% endschema %}

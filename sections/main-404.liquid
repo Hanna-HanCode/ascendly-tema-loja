@@ -1,0 +1,20 @@
+<div class="pagina erro-404">
+  <p class="erro-404__numero" aria-hidden="true">404</p>
+  <h1 class="titulo-2">{{ 'erro_404.titulo' | t }}</h1>
+  <p class="texto-suave">{{ 'erro_404.texto' | t }}</p>
+  <form class="busca-form" action="{{ routes.search_url }}" method="get" role="search" style="width: 100%">
+    <label class="visualmente-oculto" for="busca-404">{{ 'busca.campo' | t }}</label>
+    <input id="busca-404" type="search" name="q" placeholder="{{ 'busca.campo' | t }}">
+    <button type="submit" class="botao">{{ 'busca.botao' | t }}</button>
+  </form>
+  <a class="link-seta" href="{{ routes.root_url }}">{{ 'erro_404.voltar' | t }}{% render 'icone', nome: 'seta' %}</a>
+</div>
+
+{% schema %}
+{
+  "name": "Página não encontrada",
+  "tag": "section",
+  "class": "secao-main-404",
+  "settings": []
+}
+{% endschema %}

@@ -1,0 +1,19 @@
+{%- if paginacao.pages > 1 -%}
+  <nav class="paginacao" aria-label="{{ 'geral.paginacao' | t }}">
+    {%- if paginacao.previous -%}
+      <a href="{{ paginacao.previous.url }}" aria-label="{{ 'geral.anterior' | t }}">{% render 'icone', nome: 'seta-esquerda' %}</a>
+    {%- endif -%}
+    {%- for parte in paginacao.parts -%}
+      {%- if parte.is_link -%}
+        <a href="{{ parte.url }}">{{ parte.title }}</a>
+      {%- elsif parte.title == paginacao.current_page -%}
+        <span aria-current="page">{{ parte.title }}</span>
+      {%- else -%}
+        <span>{{ parte.title }}</span>
+      {%- endif -%}
+    {%- endfor -%}
+    {%- if paginacao.next -%}
+      <a href="{{ paginacao.next.url }}" aria-label="{{ 'geral.proxima' | t }}">{% render 'icone', nome: 'seta' %}</a>
+    {%- endif -%}
+  </nav>
+{%- endif -%}

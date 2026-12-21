@@ -1,0 +1,13 @@
+{
+  "current": {
+    "cor_fundo": "#FAF7F2",
+    "cor_texto": "#1F1B16",
+    "cor_destaque": "#8A3B12",
+    "cor_destaque_texto": "#FFFFFF",
+    "cor_apoio": "#E9DFD3",
+    "fonte_titulo": "playfair_display_n4",
+    "fonte_texto": "work_sans_n4",
+    "logo": "shopify://shop_images/logo.png",
+    "favicon": "shopify://shop_images/favicon.png"
+  }
+}

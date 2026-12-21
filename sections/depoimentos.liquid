@@ -1,0 +1,64 @@
+{%- comment -%}
+  Só entra com depoimento real de cliente. O lançador nunca gera depoimento (regra de não inventar).
+  Vazia, a seção não aparece na loja; no editor mostra o aviso.
+{%- endcomment -%}
+{%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 -%}
+  <section class="secao{% if s.fundo == 'apoio' %} secao--apoio{% endif %}">
+    <div class="pagina">
+      {% render 'topo-secao', sobretitulo: s.sobretitulo, titulo: s.titulo, centro: true %}
+      <ul class="depoimentos" role="list">
+        {%- for bloco in section.blocks -%}
+          <li {{ bloco.shopify_attributes }}>
+            <figure class="depoimento">
+              {%- if bloco.settings.estrelas > 0 -%}
+                <div class="depoimento__estrelas" role="img" aria-label="{{ bloco.settings.estrelas }}/5">
+                  {%- for i in (1..bloco.settings.estrelas) -%}{% render 'icone', nome: 'estrela' %}{%- endfor -%}
+                </div>
+              {%- endif -%}
+              <blockquote>{{ bloco.settings.texto | escape }}</blockquote>
+              <figcaption><strong>{{ bloco.settings.nome | escape }}</strong>{% if bloco.settings.cidade != blank %}, {{ bloco.settings.cidade | escape }}{% endif %}</figcaption>
+            </figure>
+          </li>
+        {%- endfor -%}
+      </ul>
+    </div>
+  </section>
+{%- elsif request.design_mode -%}
+  <section class="secao">
+    <div class="pagina"><p class="vazio">{{ 'secoes.vazio.depoimentos' | t }}</p></div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Depoimentos",
+  "tag": "div",
+  "class": "secao-depoimentos",
+  "settings": [
+    { "type": "paragraph", "content": "Use só depoimentos reais de clientes." },
+    { "type": "text", "id": "sobretitulo", "label": "Sobretítulo (opcional)" },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Quem comprou, conta" },
+    {
+      "type": "select", "id": "fundo", "label": "Fundo",
+      "options": [ { "value": "normal", "label": "Cor de fundo" }, { "value": "apoio", "label": "Cor de apoio" } ],
+      "default": "apoio"
+    }
+  ],
+  "blocks": [
+    {
+      "type": "depoimento",
+      "name": "Depoimento",
+      "settings": [
+        { "type": "textarea", "id": "texto", "label": "O que a pessoa disse" },
+        { "type": "text", "id": "nome", "label": "Nome" },
+        { "type": "text", "id": "cidade", "label": "Cidade (opcional)" },
+        { "type": "range", "id": "estrelas", "label": "Estrelas", "min": 0, "max": 5, "step": 1, "default": 5 }
+      ]
+    }
+  ],
+  "presets": [
+    { "name": "Depoimentos" }
+  ]
+}
+{% endschema %}

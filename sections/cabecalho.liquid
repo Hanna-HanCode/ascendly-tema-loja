@@ -1,0 +1,145 @@
+{%- liquid
+  assign menu = section.settings.menu
+  if request.page_type == 'index'
+    assign tag_logo = 'h1'
+  else
+    assign tag_logo = 'div'
+  endif
+-%}
+<header class="cabecalho{% if section.settings.fixo %} cabecalho--fixo{% endif %}" data-cabecalho>
+  <div class="pagina cabecalho__linha">
+    {%- if menu.links.size > 0 -%}
+      <details class="cabecalho__gaveta" data-gaveta>
+        <summary class="botao-icone cabecalho__abrir-menu" aria-label="{{ 'cabecalho.abrir_menu' | t }}">
+          {% render 'icone', nome: 'menu', classe_extra: 'cabecalho__icone-abrir' %}
+          {% render 'icone', nome: 'fechar', classe_extra: 'cabecalho__icone-fechar' %}
+        </summary>
+        <nav class="gaveta" aria-label="{{ 'cabecalho.menu' | t }}">
+          <ul class="gaveta__lista" role="list">
+            {%- for link in menu.links -%}
+              <li>
+                {%- if link.links.size > 0 -%}
+                  <details class="gaveta__grupo">
+                    <summary class="gaveta__link">{{ link.title | escape }}{% render 'icone', nome: 'mais', classe_extra: 'gaveta__mais' %}</summary>
+                    <ul class="gaveta__sublista" role="list">
+                      <li><a class="gaveta__sublink" href="{{ link.url }}">{{ 'cabecalho.ver_tudo' | t }}</a></li>
+                      {%- for filho in link.links -%}
+                        <li><a class="gaveta__sublink" href="{{ filho.url }}"{% if filho.current %} aria-current="page"{% endif %}>{{ filho.title | escape }}</a></li>
+                      {%- endfor -%}
+                    </ul>
+                  </details>
+                {%- else -%}
+                  <a class="gaveta__link" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+                {%- endif -%}
+              </li>
+            {%- endfor -%}
+          </ul>
+          {%- if shop.customer_accounts_enabled -%}
+            <a class="gaveta__conta" href="{{ routes.account_url }}">
+              {% render 'icone', nome: 'conta' %}
+              {%- if customer -%}{{ 'cabecalho.minha_conta' | t }}{%- else -%}{{ 'cabecalho.entrar' | t }}{%- endif -%}
+            </a>
+          {%- endif -%}
+        </nav>
+      </details>
+    {%- endif -%}
+
+    <{{ tag_logo }} class="cabecalho__marca">
+      <a href="{{ routes.root_url }}" class="cabecalho__logo-link">
+        {%- if settings.logo != blank -%}
+          {%- liquid
+            assign largura_logo = settings.logo_largura
+            assign largura_logo_2x = largura_logo | times: 2
+            assign altura_logo = largura_logo | divided_by: settings.logo.aspect_ratio | round
+          -%}
+          {{
+            settings.logo
+            | image_url: width: largura_logo_2x
+            | image_tag:
+              class: 'cabecalho__logo',
+              widths: '160, 240, 320, 480, 600',
+              width: largura_logo,
+              height: altura_logo,
+              alt: shop.name,
+              loading: 'eager',
+              fetchpriority: 'high'
+          }}
+        {%- else -%}
+          <span class="cabecalho__nome">{{ shop.name }}</span>
+        {%- endif -%}
+      </a>
+    </{{ tag_logo }}>
+
+    {%- if menu.links.size > 0 -%}
+      <nav class="cabecalho__nav" aria-label="{{ 'cabecalho.menu' | t }}">
+        <ul class="cabecalho__menu" role="list">
+          {%- for link in menu.links -%}
+            <li class="cabecalho__item">
+              {%- if link.links.size > 0 -%}
+                <details class="cabecalho__submenu" data-submenu>
+                  <summary class="cabecalho__link{% if link.child_active or link.active %} cabecalho__link--ativo{% endif %}">{{ link.title | escape }}</summary>
+                  <ul class="cabecalho__lista-filhos" role="list">
+                    {%- for filho in link.links -%}
+                      <li><a class="cabecalho__link-filho" href="{{ filho.url }}"{% if filho.current %} aria-current="page"{% endif %}>{{ filho.title | escape }}</a></li>
+                    {%- endfor -%}
+                  </ul>
+                </details>
+              {%- else -%}
+                <a class="cabecalho__link{% if link.active %} cabecalho__link--ativo{% endif %}" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+              {%- endif -%}
+            </li>
+          {%- endfor -%}
+        </ul>
+      </nav>
+    {%- endif -%}
+
+    <div class="cabecalho__acoes">
+      {%- if section.settings.mostrar_busca -%}
+        <a class="botao-icone" href="{{ routes.search_url }}" aria-label="{{ 'cabecalho.buscar' | t }}">
+          {% render 'icone', nome: 'busca' %}
+        </a>
+      {%- endif -%}
+      {%- if shop.customer_accounts_enabled -%}
+        <a class="botao-icone cabecalho__conta" href="{{ routes.account_url }}" aria-label="{%- if customer -%}{{ 'cabecalho.minha_conta' | t }}{%- else -%}{{ 'cabecalho.entrar' | t }}{%- endif -%}">
+          {% render 'icone', nome: 'conta' %}
+        </a>
+      {%- endif -%}
+      <a class="botao-icone cabecalho__carrinho" href="{{ routes.cart_url }}" data-link-carrinho>
+        {% render 'icone', nome: 'carrinho' %}
+        <span class="visualmente-oculto">{{ 'cabecalho.carrinho' | t }}</span>
+        <span class="cabecalho__contador" data-contador-carrinho{% if cart.item_count == 0 %} hidden{% endif %}>
+          <span aria-hidden="true">{{ cart.item_count }}</span>
+          <span class="visualmente-oculto">{{ 'cabecalho.itens_no_carrinho' | t: count: cart.item_count }}</span>
+        </span>
+      </a>
+    </div>
+  </div>
+</header>
+
+{% schema %}
+{
+  "name": "Cabeçalho",
+  "class": "secao-cabecalho",
+  "enabled_on": { "groups": ["header"] },
+  "settings": [
+    {
+      "type": "link_list",
+      "id": "menu",
+      "label": "Menu",
+      "default": "main-menu"
+    },
+    {
+      "type": "checkbox",
+      "id": "mostrar_busca",
+      "label": "Mostrar a busca",
+      "default": true
+    },
+    {
+      "type": "checkbox",
+      "id": "fixo",
+      "label": "Fixar o cabeçalho no topo ao rolar",
+      "default": true
+    }
+  ]
+}
+{% endschema %}
