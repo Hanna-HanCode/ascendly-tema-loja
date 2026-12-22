@@ -1,0 +1,53 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-colecao",
+      "settings": {
+        "selos_texto": "Cera de soja\nEnvio para todo o Brasil\nPix ou cartão"
+      }
+    },
+    "beneficios": {
+      "type": "beneficios",
+      "blocks": {
+        "beneficio_1": {
+          "type": "beneficio",
+          "settings": {
+            "icone": "folha",
+            "titulo": "Cera de soja",
+            "texto": "Queima limpa, sem fumaça preta."
+          }
+        },
+        "beneficio_2": {
+          "type": "beneficio",
+          "settings": {
+            "icone": "caminhao",
+            "titulo": "Envio para todo o Brasil",
+            "texto": "Embalagem que protege o vidro."
+          }
+        },
+        "beneficio_3": {
+          "type": "beneficio",
+          "settings": {
+            "icone": "pix",
+            "titulo": "Pix ou cartão",
+            "texto": "Pague como preferir."
+          }
+        }
+      },
+      "block_order": [
+        "beneficio_1",
+        "beneficio_2",
+        "beneficio_3"
+      ],
+      "settings": {
+        "titulo": "",
+        "alinhamento": "centro",
+        "fundo": "apoio"
+      }
+    }
+  },
+  "order": [
+    "main",
+    "beneficios"
+  ]
+}

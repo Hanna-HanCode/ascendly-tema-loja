@@ -4,7 +4,8 @@
 //
 //   receitaParaArquivos(receita, { pares, colecoes }) -> {
 //     'config/settings_data.json', 'templates/index.json',
-//     'sections/header-group.json', 'sections/footer-group.json'   (texto JSON de cada arquivo)
+//     'sections/header-group.json', 'sections/footer-group.json',
+//     'templates/product.json', 'templates/collection.json'         (texto JSON de cada arquivo)
 //   }
 //   validarReceita(receita, { pares, colecoes }) -> lista de erros em português ([] = válida)
 //
@@ -21,6 +22,7 @@ export const TIPOS_INICIO = [
   'banner', 'vitrine', 'grade_colecoes', 'beneficios', 'produto_destaque',
   'faq', 'garantia', 'texto_imagem', 'newsletter',
 ]
+const CAMPOS_EMPRESA = ['nome', 'cnpj', 'endereco', 'email', 'telefone']
 const CORES = ['fundo', 'texto', 'destaque', 'destaque_texto', 'apoio']
 const SECAO_DO_TIPO = {
   banner: 'banner',
@@ -112,6 +114,12 @@ export function validarReceita(receita, { pares, colecoes = [] } = {}) {
     conferirLink('aviso.link', receita.aviso?.link)
   }
 
+  const conferirVantagens = (onde, lista, maximo) => {
+    if (lista === undefined) return
+    if (!Array.isArray(lista) || lista.length > maximo) return erro(onde, `tem de ser uma lista de até ${maximo} textos`)
+    lista.forEach((v, j) => { if (!ehTexto(v) || /[\r\n]/.test(v)) erro(`${onde}[${j}]`, 'tem de ser um texto de uma linha só') })
+  }
+
   const inicio = receita.inicio
   if (!Array.isArray(inicio)) {
     erro('inicio', 'tem de ser uma lista de seções')
@@ -128,6 +136,8 @@ export function validarReceita(receita, { pares, colecoes = [] } = {}) {
           if (s.imagem_celular !== undefined && !ehImagem(s.imagem_celular)) erro(`${onde}.imagem_celular`, 'tem de ser shopify://shop_images/<arquivo>')
           if (ehTexto(s.botao_texto) !== ehTexto(s.botao_link)) erro(`${onde}.botao_link`, 'botão precisa de texto e link juntos')
           conferirLink(`${onde}.botao_link`, s.botao_link)
+          conferirVantagens(`${onde}.vantagens`, s.vantagens, 3)
+          if (s.produto !== undefined && !ehHandle(s.produto)) erro(`${onde}.produto`, 'tem de ser o handle do produto')
           break
         case 'vitrine':
           conferirColecao(`${onde}.colecao`, s.colecao)
@@ -168,6 +178,7 @@ export function validarReceita(receita, { pares, colecoes = [] } = {}) {
           if (s.imagem !== undefined && !ehImagem(s.imagem)) erro(`${onde}.imagem`, 'tem de ser shopify://shop_images/<arquivo>')
           if (s.lado !== undefined && !['esquerda', 'direita'].includes(s.lado)) erro(`${onde}.lado`, 'tem de ser esquerda ou direita')
           conferirLink(`${onde}.botao_link`, s.botao_link)
+          conferirVantagens(`${onde}.vantagens`, s.vantagens, 6)
           break
         case 'newsletter':
           if (!ehTexto(s.titulo)) erro(`${onde}.titulo`, 'faltando')
@@ -177,6 +188,15 @@ export function validarReceita(receita, { pares, colecoes = [] } = {}) {
   }
 
   if (receita.rodape !== undefined && typeof receita.rodape !== 'object') erro('rodape', 'tem de ser um objeto')
+  const empresa = receita.rodape?.empresa
+  if (empresa !== undefined) {
+    if (!empresa || typeof empresa !== 'object') erro('rodape.empresa', 'tem de ser um objeto')
+    else for (const [campo, valor] of Object.entries(empresa)) {
+      if (!CAMPOS_EMPRESA.includes(campo)) erro(`rodape.empresa.${campo}`, 'campo não existe')
+      else if (!ehTexto(valor)) erro(`rodape.empresa.${campo}`, 'tem de ser texto; sem o dado, deixe o campo fora')
+      else if (/\[[^\]]*\]/.test(valor)) erro(`rodape.empresa.${campo}`, 'ainda está com o texto de preencher')
+    }
+  }
   return erros
 }
 
@@ -205,7 +225,10 @@ export function paraUrl(link) {
 
 const json = (obj) => `${JSON.stringify(obj, null, 2)}\n`
 
-function secaoDoInicio(s) {
+// Uma linha por item, como os campos de lista do tema esperam.
+const emLinhas = (itens) => itens.map((t) => t.trim()).join('\n')
+
+function secaoDoInicio(s, contexto) {
   const tipo = SECAO_DO_TIPO[s.tipo]
   switch (s.tipo) {
     case 'banner':
@@ -218,6 +241,9 @@ function secaoDoInicio(s) {
           botao_link: paraUrl(s.botao_link),
           ...(s.imagem ? { imagem: s.imagem } : {}),
           ...(s.imagem_celular ? { imagem_celular: s.imagem_celular } : {}),
+          vantagens: emLinhas(s.vantagens ?? contexto.titulos.slice(0, 3)),
+          ...(s.produto ? { produto: s.produto } : {}),
+          ...(contexto.colecao ? { colecao_produto: contexto.colecao } : {}),
           altura: 'grande',
           alinhamento: 'esquerda',
           escurecer: 40,
@@ -293,6 +319,7 @@ function secaoDoInicio(s) {
           lado: s.lado ?? 'esquerda',
           titulo: s.titulo,
           texto: paraRichtext(s.texto),
+          vantagens: emLinhas(s.vantagens ?? []),
           botao_texto: s.botao_texto ?? '',
           botao_link: paraUrl(s.botao_link),
           fundo: 'normal',
@@ -302,6 +329,8 @@ function secaoDoInicio(s) {
       return { type: tipo, settings: { titulo: s.titulo, texto: paraRichtext(s.texto), fundo: 'apoio' } }
   }
 }
+
+const comFormato = (secao, formato) => ({ ...secao, settings: { ...secao.settings, formato } })
 
 export function receitaParaArquivos(receita, opcoes = {}) {
   const erros = validarReceita(receita, opcoes)
@@ -324,11 +353,20 @@ export function receitaParaArquivos(receita, opcoes = {}) {
     },
   }
 
+  // Os benefícios e as perguntas da inicial também servem à página de produto e à de coleção.
+  // Nada novo é prometido: só se repete o que a própria receita diz.
+  const beneficios = receita.inicio.find((s) => s.tipo === 'beneficios')
+  const faq = receita.inicio.find((s) => s.tipo === 'faq')
+  const contexto = {
+    titulos: (beneficios?.itens ?? []).map((it) => it.titulo),
+    colecao: receita.inicio.find((s) => s.tipo === 'vitrine')?.colecao,
+  }
+
   const secoes = {}
   const ordem = []
   receita.inicio.forEach((s, i) => {
     const chave = `${s.tipo}_${i + 1}`
-    secoes[chave] = secaoDoInicio(s)
+    secoes[chave] = secaoDoInicio(s, contexto)
     ordem.push(chave)
   })
 
@@ -351,6 +389,7 @@ export function receitaParaArquivos(receita, opcoes = {}) {
         settings: {
           texto: paraRichtext(receita.rodape?.texto),
           menu: 'footer',
+          ...Object.fromEntries(CAMPOS_EMPRESA.filter((c) => receita.rodape?.empresa?.[c]).map((c) => [`empresa_${c}`, receita.rodape.empresa[c]])),
           mostrar_pagamentos: receita.rodape?.mostrar_pagamentos ?? true,
         },
       },
@@ -358,10 +397,25 @@ export function receitaParaArquivos(receita, opcoes = {}) {
     order: ['rodape'],
   }
 
+  const selos = emLinhas(contexto.titulos)
+  const secoesProduto = {
+    main: { type: 'main-produto', settings: { selos_texto: selos } },
+    ...(beneficios ? { beneficios: comFormato(secaoDoInicio(beneficios, contexto), 'blocos') } : {}),
+    ...(faq ? { perguntas: secaoDoInicio(faq, contexto) } : {}),
+    fechamento: { type: 'produto-fechamento', settings: {} },
+    relacionados: { type: 'produtos-relacionados', settings: {} },
+  }
+  const secoesColecao = {
+    main: { type: 'main-colecao', settings: { selos_texto: selos } },
+    ...(beneficios ? { beneficios: secaoDoInicio(beneficios, contexto) } : {}),
+  }
+
   return {
     'config/settings_data.json': json(settingsData),
     'templates/index.json': json({ sections: secoes, order: ordem }),
     'sections/header-group.json': json(cabecalho),
     'sections/footer-group.json': json(rodape),
+    'templates/product.json': json({ sections: secoesProduto, order: Object.keys(secoesProduto) }),
+    'templates/collection.json': json({ sections: secoesColecao, order: Object.keys(secoesColecao) }),
   }
 }

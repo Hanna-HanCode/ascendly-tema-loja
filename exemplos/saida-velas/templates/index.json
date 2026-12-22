@@ -9,6 +9,8 @@
         "botao_link": "shopify://collections/velas-de-soja",
         "imagem": "shopify://shop_images/banner_desktop.png",
         "imagem_celular": "shopify://shop_images/banner_celular.png",
+        "vantagens": "Cera de soja\nEnvio para todo o Brasil\nPix ou cartão",
+        "colecao_produto": "velas-de-soja",
         "altura": "grande",
         "alinhamento": "esquerda",
         "escurecer": 40
@@ -100,6 +102,7 @@
         "lado": "esquerda",
         "titulo": "Do nosso ateliê para a sua casa",
         "texto": "<p>Cada vela é derramada à mão, em lotes pequenos.</p><p>Escolhemos essências que lembram lugares e momentos.</p>",
+        "vantagens": "",
         "botao_texto": "",
         "botao_link": "",
         "fundo": "normal"

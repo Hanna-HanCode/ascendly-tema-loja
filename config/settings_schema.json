@@ -151,6 +151,47 @@
     ]
   },
   {
+    "name": "Data comemorativa",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "Muda a faixa de aviso, o selo do banner e o selo de desconto. As cores da loja ficam como estão."
+      },
+      {
+        "type": "select",
+        "id": "data_comemorativa",
+        "label": "Data",
+        "options": [
+          { "value": "nenhuma", "label": "Desligada" },
+          { "value": "natal", "label": "Natal" },
+          { "value": "black_friday", "label": "Black Friday" },
+          { "value": "outra", "label": "Outra data" }
+        ],
+        "default": "nenhuma"
+      },
+      {
+        "type": "text",
+        "id": "data_texto",
+        "label": "Texto do selo no banner",
+        "info": "Vazio usa o nome da data. Em \"Outra data\", o selo só aparece com texto."
+      },
+      {
+        "type": "color",
+        "id": "data_cor",
+        "label": "Cor da data",
+        "info": "Vale para \"Outra data\".",
+        "default": "#8E2A5B"
+      },
+      {
+        "type": "text",
+        "id": "data_ate",
+        "label": "Último dia",
+        "info": "Dia/mês/ano, por exemplo 25/12/2026. Depois dele, a loja volta ao normal sozinha. Vazio deixa ligado até você desligar.",
+        "placeholder": "25/12/2026"
+      }
+    ]
+  },
+  {
     "name": "Redes sociais",
     "settings": [
       {

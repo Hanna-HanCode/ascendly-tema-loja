@@ -1,0 +1,24 @@
+{%- comment -%}
+  Escreve o nome da data comemorativa ligada (natal, black_friday, outra) ou nada.
+  Uso: capture + strip. Passado o dia de "data_ate", devolve vazio e a loja volta ao visual normal.
+{%- endcomment -%}
+{%- liquid
+  assign ativa = settings.data_comemorativa | default: 'nenhuma'
+  assign partes = settings.data_ate | strip | split: '/'
+  if ativa != 'nenhuma' and partes.size == 3
+    assign dia = partes[0] | strip | prepend: '0' | slice: -2, 2
+    assign mes = partes[1] | strip | prepend: '0' | slice: -2, 2
+    assign ano = partes[2] | strip
+    if ano.size == 2
+      assign ano = ano | prepend: '20'
+    endif
+    assign limite = ano | append: mes | append: dia | plus: 0
+    assign hoje = 'now' | date: '%Y%m%d' | plus: 0
+    if limite > 20000000 and hoje > limite
+      assign ativa = 'nenhuma'
+    endif
+  endif
+  if ativa != 'nenhuma'
+    echo ativa
+  endif
+-%}

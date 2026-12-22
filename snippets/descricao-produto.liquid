@@ -1,10 +1,11 @@
 {%- comment -%}
   Descrição do produto com as fotos arrumadas: as importadas costumam vir sem texto alternativo e sem
-  carregamento sob demanda. Só completa o que falta; não mexe no alt que já existe. Parâmetro: produto
+  carregamento sob demanda. Só completa o que falta; não mexe no alt que já existe. Parâmetros: produto, html (opcional: a descrição já sem algum trecho)
 {%- endcomment -%}
 {%- liquid
   assign alt_padrao = produto.title | escape
-  assign partes = produto.description | split: '<img'
+  assign texto_html = html | default: produto.description
+  assign partes = texto_html | split: '<img'
 -%}
 {%- for parte in partes -%}
   {%- if forloop.first -%}

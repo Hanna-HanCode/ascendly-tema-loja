@@ -2,6 +2,8 @@
   Único lugar do tema que transforma a identidade (settings_data.json) em CSS (RF-036).
   O resto do tema só usa var(--...). checar-cores-fixas.mjs libera só este arquivo e config/.
 {%- endcomment -%}
+{%- capture data_ativa -%}{% render 'data-comemorativa' %}{%- endcapture -%}
+{%- assign data_ativa = data_ativa | strip -%}
 {%- liquid
   assign fonte_titulo_negrito = settings.fonte_titulo | font_modify: 'weight', 'bold'
   assign fonte_texto_negrito = settings.fonte_texto | font_modify: 'weight', 'bold'
@@ -44,6 +46,31 @@
   endif
   assign texto_suave = settings.cor_texto | color_mix: settings.cor_fundo, 72
   assign borda = settings.cor_texto | color_mix: settings.cor_fundo, 16
+
+  comment
+    Data comemorativa: cores próprias só enquanto ela está ligada (snippets/data-comemorativa.liquid).
+  endcomment
+  assign festa = settings.cor_destaque
+  assign festa_texto = settings.cor_destaque_texto
+  assign festa_2 = settings.cor_destaque_texto
+  case data_ativa
+    when 'natal'
+      assign festa = '#A61E1E'
+      assign festa_texto = '#FFFFFF'
+      assign festa_2 = '#F2C14E'
+    when 'black_friday'
+      assign festa = '#111111'
+      assign festa_texto = '#FFD21F'
+      assign festa_2 = '#FFD21F'
+    when 'outra'
+      assign festa = settings.data_cor
+      assign festa_texto = '#FFFFFF'
+      assign contraste_branco = settings.data_cor | color_contrast: '#FFFFFF'
+      if contraste_branco < 4.5
+        assign festa_texto = '#111111'
+      endif
+      assign festa_2 = festa_texto
+  endcase
 -%}
 <style>
   {{ settings.fonte_titulo | font_face: font_display: 'swap' }}
@@ -70,6 +97,9 @@
     --cor-destaque-legivel: {{ destaque_legivel }};
     --cor-texto-suave: {{ texto_suave }};
     --cor-borda: {{ borda }};
+    --cor-data: {{ festa }};
+    --cor-data-texto: {{ festa_texto }};
+    --cor-data-2: {{ festa_2 }};
 
     --fonte-titulo: {{ settings.fonte_titulo.family }}, {{ settings.fonte_titulo.fallback_families }};
     --fonte-titulo-estilo: {{ settings.fonte_titulo.style }};

@@ -1,0 +1,16 @@
+{%- comment -%}
+  Barra de compra do celular: aparece quando o botão principal sai da tela por cima (tema.js).
+  Envia o mesmo formulário do produto. Parâmetros: produto, id_form.
+{%- endcomment -%}
+{%- assign variante = produto.selected_or_first_available_variant -%}
+{%- assign foto = variante.featured_media | default: produto.featured_media -%}
+<div class="barra-compra" data-barra-compra role="region" aria-label="{{ 'produto.barra' | t }}" hidden>
+  {%- if foto != blank -%}
+    <div class="barra-compra__foto">{{ foto.preview_image | image_url: width: 120 | image_tag: loading: 'lazy', alt: '', sizes: '48px', widths: '60, 120' }}</div>
+  {%- endif -%}
+  <div class="barra-compra__texto">
+    <p class="barra-compra__nome" data-barra-nome>{% if produto.has_only_default_variant %}{{ produto.title | escape }}{% else %}{{ variante.title | escape }}{% endif %}</p>
+    <div data-barra-preco>{% render 'preco', produto: produto, variante: variante %}</div>
+  </div>
+  <button type="submit" form="{{ id_form }}" class="botao" data-barra-botao data-texto="{{ 'produto.adicionar' | t }}" aria-label="{{ 'produto.comprar' | t }}">{{ 'produto.adicionar' | t }}</button>
+</div>

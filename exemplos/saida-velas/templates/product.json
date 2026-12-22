@@ -1,0 +1,101 @@
+{
+  "sections": {
+    "main": {
+      "type": "main-produto",
+      "settings": {
+        "selos_texto": "Cera de soja\nEnvio para todo o Brasil\nPix ou cartão"
+      }
+    },
+    "beneficios": {
+      "type": "beneficios",
+      "blocks": {
+        "beneficio_1": {
+          "type": "beneficio",
+          "settings": {
+            "icone": "folha",
+            "titulo": "Cera de soja",
+            "texto": "Queima limpa, sem fumaça preta."
+          }
+        },
+        "beneficio_2": {
+          "type": "beneficio",
+          "settings": {
+            "icone": "caminhao",
+            "titulo": "Envio para todo o Brasil",
+            "texto": "Embalagem que protege o vidro."
+          }
+        },
+        "beneficio_3": {
+          "type": "beneficio",
+          "settings": {
+            "icone": "pix",
+            "titulo": "Pix ou cartão",
+            "texto": "Pague como preferir."
+          }
+        }
+      },
+      "block_order": [
+        "beneficio_1",
+        "beneficio_2",
+        "beneficio_3"
+      ],
+      "settings": {
+        "titulo": "",
+        "alinhamento": "centro",
+        "fundo": "apoio",
+        "formato": "blocos"
+      }
+    },
+    "perguntas": {
+      "type": "faq",
+      "blocks": {
+        "pergunta_1": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Quanto tempo a vela dura?",
+            "resposta": "<p>A vela de 180 g queima por cerca de 40 horas.</p>"
+          }
+        },
+        "pergunta_2": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Como faço a primeira queima?",
+            "resposta": "<p>Deixe acesa até a cera derreter até a borda do pote.</p>"
+          }
+        },
+        "pergunta_3": {
+          "type": "pergunta",
+          "settings": {
+            "pergunta": "Posso trocar?",
+            "resposta": "<p>Sim. Veja como na nossa política de troca.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "pergunta_1",
+        "pergunta_2",
+        "pergunta_3"
+      ],
+      "settings": {
+        "titulo": "Perguntas frequentes",
+        "texto": "",
+        "fundo": "normal"
+      }
+    },
+    "fechamento": {
+      "type": "produto-fechamento",
+      "settings": {}
+    },
+    "relacionados": {
+      "type": "produtos-relacionados",
+      "settings": {}
+    }
+  },
+  "order": [
+    "main",
+    "beneficios",
+    "perguntas",
+    "fechamento",
+    "relacionados"
+  ]
+}

@@ -56,21 +56,26 @@
           }
         },
         "allOf": [
-          { "if": { "properties": { "tipo": { "const": "banner" } } }, "then": { "required": ["titulo"], "properties": { "titulo": { "$ref": "#/$defs/texto" }, "subtitulo": { "type": "string" }, "botao_texto": { "type": "string" }, "botao_link": { "$ref": "#/$defs/link" }, "imagem": { "$ref": "#/$defs/imagem" }, "imagem_celular": { "$ref": "#/$defs/imagem" } } } },
+          { "if": { "properties": { "tipo": { "const": "banner" } } }, "then": { "required": ["titulo"], "properties": { "titulo": { "$ref": "#/$defs/texto" }, "subtitulo": { "type": "string" }, "botao_texto": { "type": "string" }, "botao_link": { "$ref": "#/$defs/link" }, "imagem": { "$ref": "#/$defs/imagem" }, "imagem_celular": { "$ref": "#/$defs/imagem" }, "vantagens": { "type": "array", "maxItems": 3, "items": { "$ref": "#/$defs/texto" }, "description": "sem ela, entram os títulos dos benefícios" }, "produto": { "$ref": "#/$defs/handle" } } } },
           { "if": { "properties": { "tipo": { "const": "vitrine" } } }, "then": { "required": ["colecao"], "properties": { "titulo": { "type": "string" }, "colecao": { "$ref": "#/$defs/handle" }, "quantidade": { "type": "integer", "minimum": 4, "maximum": 12 } } } },
           { "if": { "properties": { "tipo": { "const": "grade_colecoes" } } }, "then": { "required": ["colecoes"], "properties": { "titulo": { "type": "string" }, "colecoes": { "type": "array", "minItems": 2, "maxItems": 6, "items": { "$ref": "#/$defs/handle" } } } } },
           { "if": { "properties": { "tipo": { "const": "beneficios" } } }, "then": { "required": ["itens"], "properties": { "titulo": { "type": "string" }, "itens": { "type": "array", "minItems": 3, "maxItems": 4, "items": { "type": "object", "required": ["icone", "titulo"], "properties": { "icone": { "enum": ["caminhao", "cadeado", "troca", "cartao", "pix", "presente", "folha", "estrela", "coracao", "conversa", "relogio", "escudo", "pacote", "medalha"] }, "titulo": { "$ref": "#/$defs/texto" }, "texto": { "type": "string" } } } } } } },
           { "if": { "properties": { "tipo": { "const": "produto_destaque" } } }, "then": { "required": ["produto"], "properties": { "produto": { "$ref": "#/$defs/handle" }, "sobretitulo": { "type": "string" } } } },
           { "if": { "properties": { "tipo": { "const": "faq" } } }, "then": { "required": ["perguntas"], "properties": { "titulo": { "type": "string" }, "texto": { "type": "string" }, "perguntas": { "type": "array", "minItems": 3, "maxItems": 10, "items": { "type": "object", "required": ["pergunta", "resposta"], "properties": { "pergunta": { "$ref": "#/$defs/texto" }, "resposta": { "$ref": "#/$defs/texto" } } } } } } },
           { "if": { "properties": { "tipo": { "const": "garantia" } } }, "then": { "required": ["titulo", "texto"], "properties": { "titulo": { "$ref": "#/$defs/texto" }, "texto": { "$ref": "#/$defs/texto" }, "icone": { "enum": ["escudo", "troca", "medalha", "cadeado", "coracao"] }, "link": { "$ref": "#/$defs/link" }, "link_texto": { "type": "string" } } } },
-          { "if": { "properties": { "tipo": { "const": "texto_imagem" } } }, "then": { "required": ["titulo", "texto"], "properties": { "titulo": { "$ref": "#/$defs/texto" }, "texto": { "$ref": "#/$defs/texto" }, "imagem": { "$ref": "#/$defs/imagem" }, "lado": { "enum": ["esquerda", "direita"] }, "botao_texto": { "type": "string" }, "botao_link": { "$ref": "#/$defs/link" } } } },
+          { "if": { "properties": { "tipo": { "const": "texto_imagem" } } }, "then": { "required": ["titulo", "texto"], "properties": { "titulo": { "$ref": "#/$defs/texto" }, "texto": { "$ref": "#/$defs/texto" }, "imagem": { "$ref": "#/$defs/imagem" }, "lado": { "enum": ["esquerda", "direita"] }, "vantagens": { "type": "array", "maxItems": 6, "items": { "$ref": "#/$defs/texto" } }, "botao_texto": { "type": "string" }, "botao_link": { "$ref": "#/$defs/link" } } } },
           { "if": { "properties": { "tipo": { "const": "newsletter" } } }, "then": { "required": ["titulo"], "properties": { "titulo": { "$ref": "#/$defs/texto" }, "texto": { "type": "string" } } } }
         ]
       }
     },
     "rodape": {
       "type": "object",
-      "properties": { "texto": { "type": "string" }, "mostrar_pagamentos": { "type": "boolean" } }
+      "properties": { "texto": { "type": "string" }, "mostrar_pagamentos": { "type": "boolean" }, "empresa": {
+        "type": "object",
+        "description": "Só o que a loja informou; campo sem dado fica fora",
+        "additionalProperties": false,
+        "properties": { "nome": { "$ref": "#/$defs/texto" }, "cnpj": { "$ref": "#/$defs/texto" }, "endereco": { "$ref": "#/$defs/texto" }, "email": { "$ref": "#/$defs/texto" }, "telefone": { "$ref": "#/$defs/texto" } }
+      } }
     }
   }
 }

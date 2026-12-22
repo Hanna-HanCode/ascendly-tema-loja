@@ -11,6 +11,7 @@
         {%- if s.sobretitulo != blank -%}<span class="sobretitulo">{{ s.sobretitulo | escape }}</span>{%- endif -%}
         {%- if s.titulo != blank -%}<h2 class="titulo-2">{{ s.titulo | escape }}</h2>{%- endif -%}
         {%- if s.texto != blank -%}<div class="rte">{{ s.texto }}</div>{%- endif -%}
+        {% render 'lista-vantagens', texto: s.vantagens, limite: 6 %}
         {%- if s.botao_texto != blank -%}
           <a class="botao" href="{{ s.botao_link | default: routes.all_products_collection_url }}">{{ s.botao_texto | escape }}</a>
         {%- endif -%}
@@ -44,6 +45,7 @@
     { "type": "text", "id": "sobretitulo", "label": "Sobretítulo (opcional)" },
     { "type": "text", "id": "titulo", "label": "Título", "default": "Nossa história" },
     { "type": "richtext", "id": "texto", "label": "Texto", "default": "<p>Conte quem está por trás da loja e o cuidado com cada produto.</p>" },
+    { "type": "textarea", "id": "vantagens", "label": "Lista com sinal de visto (opcional)", "info": "Um item por linha, até 6." },
     { "type": "text", "id": "botao_texto", "label": "Texto do botão (opcional)" },
     { "type": "url", "id": "botao_link", "label": "Link do botão" },
     {

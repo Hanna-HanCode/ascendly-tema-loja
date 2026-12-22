@@ -37,10 +37,13 @@
     {{ content_for_header }}
   </head>
 
-  <body class="modelo-{{ template.name | handle }}{% if template.suffix %} modelo-{{ template.suffix | handle }}{% endif %}">
+  {%- capture data_ativa -%}{% render 'data-comemorativa' %}{%- endcapture -%}
+  {%- assign data_ativa = data_ativa | strip -%}
+  <body class="modelo-{{ template.name | handle }}{% if template.suffix %} modelo-{{ template.suffix | handle }}{% endif %}{% if data_ativa != blank %} com-data data-{{ data_ativa | replace: '_', '-' }}{% endif %}">
     <a class="pular-link visualmente-oculto" href="#conteudo">{{ 'geral.pular_para_conteudo' | t }}</a>
 
     {% sections 'header-group' %}
+    {%- if data_ativa != blank -%}<div class="enfeite-data" aria-hidden="true"></div>{%- endif -%}
 
     <main id="conteudo" class="conteudo" role="main" tabindex="-1">
       {{ content_for_layout }}

@@ -67,7 +67,10 @@
     "impostos": "Taxes included.",
     "descricao": "About this product",
     "descricao_mais": "Show full description",
-    "descricao_menos": "Collapse description"
+    "descricao_menos": "Collapse description",
+    "adicionar": "Add",
+    "barra": "Quick buy",
+    "vantagens": "Product highlights"
   },
   "colecao": {
     "produtos": {
@@ -82,7 +85,8 @@
     "ate": "To",
     "aplicar": "Apply",
     "vazia": "No products match these filters.",
-    "todas": "All collections"
+    "todas": "All collections",
+    "selos": "Store benefits"
   },
   "busca": {
     "titulo": "Search",
@@ -150,5 +154,9 @@
     "dono_entrar": "Enter with the store password",
     "erro": "Wrong password.",
     "aviso_email": "Notify me"
+  },
+  "data": {
+    "natal": "Christmas special",
+    "black_friday": "Black Friday"
   }
 }

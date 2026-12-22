@@ -1,0 +1,21 @@
+{%- comment -%} Cartão do produto no banner: foto, nome, de/por, desconto e link. Parâmetro: produto {%- endcomment -%}
+{%- liquid
+  assign alvo = produto.selected_or_first_available_variant
+  assign economia = 0
+  if alvo.compare_at_price > alvo.price
+    assign economia = alvo.compare_at_price | minus: alvo.price | times: 100.0 | divided_by: alvo.compare_at_price | floor
+  endif
+-%}
+<div class="banner-produto">
+  <div class="banner-produto__foto">
+    {% render 'imagem', imagem: produto.featured_media, tamanhos: '112px', larguras: '120, 240, 360', alt: '' %}
+  </div>
+  <div class="banner-produto__info">
+    <p class="banner-produto__nome"><a href="{{ produto.url }}">{{ produto.title | escape }}</a></p>
+    <div class="banner-produto__preco">
+      {% render 'preco', produto: produto, variante: alvo %}
+      {%- if economia > 0 -%}<span class="banner-produto__desconto">-{{ economia }}%</span>{%- endif -%}
+    </div>
+    <span class="link-seta" aria-hidden="true">{{ 'produto.ver_produto' | t }}{% render 'icone', nome: 'seta' %}</span>
+  </div>
+</div>

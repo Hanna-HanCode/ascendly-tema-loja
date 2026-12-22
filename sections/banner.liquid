@@ -13,8 +13,21 @@
     assign tamanhos_banner = '(min-width: 990px) 50vw, 100vw'
   endif
   assign escurecer = s.escurecer | divided_by: 100.0
+  assign produto_banner = nil
+  if s.mostrar_produto
+    if s.produto != blank
+      assign produto_banner = s.produto
+    elsif s.colecao_produto != blank
+      for candidato in s.colecao_produto.products limit: 12
+        if candidato.available and candidato.featured_media != blank
+          assign produto_banner = candidato
+          break
+        endif
+      endfor
+    endif
+  endif
 -%}
-<section class="banner banner--{{ s.estilo }} banner--{{ s.altura }}{% if s.alinhamento == 'centro' %} banner--centro{% endif %}{% if tem_celular %} banner--tem-celular{% endif %}" style="--banner-escurecer: {{ escurecer }}">
+<section class="banner banner--{{ s.estilo }} banner--{{ s.altura }}{% if s.alinhamento == 'centro' %} banner--centro{% endif %}{% if tem_celular %} banner--tem-celular{% endif %}{% if produto_banner != blank %} banner--com-produto{% endif %}" style="--banner-escurecer: {{ escurecer }}">
   <div class="banner__midia">
     {%- if s.imagem != blank -%}
       {% render 'imagem', imagem: s.imagem, tamanhos: tamanhos_banner, carregar: carregar, classe: 'banner__img-computador', alt: s.imagem.alt %}
@@ -27,12 +40,14 @@
   </div>
   <div class="banner__conteudo {% if s.estilo == 'sobreposto' %}pagina{% else %}superficie-{{ s.cor_painel }}{% endif %}">
     <div class="banner__texto">
+      {%- if section.index == 1 -%}{% render 'selo-data' %}{%- endif -%}
       {%- if s.titulo != blank -%}
         <h2 class="banner__titulo titulo-1">{{ s.titulo | escape }}</h2>
       {%- endif -%}
       {%- if s.subtitulo != blank -%}
         <p class="banner__subtitulo">{{ s.subtitulo | escape }}</p>
       {%- endif -%}
+      {% render 'lista-vantagens', texto: s.vantagens, limite: 3 %}
       {%- if s.botao_texto != blank or s.botao_2_texto != blank -%}
         <div class="banner__botoes">
           {%- if s.botao_texto != blank -%}
@@ -45,6 +60,11 @@
       {%- endif -%}
     </div>
   </div>
+  {%- if produto_banner != blank -%}
+    <div class="banner__vitrine{% if s.estilo != 'sobreposto' %} superficie-{{ s.cor_painel }}{% endif %}">
+      {% render 'banner-produto', produto: produto_banner %}
+    </div>
+  {%- endif -%}
 </section>
 
 {% schema %}
@@ -57,10 +77,16 @@
     { "type": "image_picker", "id": "imagem_celular", "label": "Imagem do celular (opcional)", "info": "Vertical. Sem ela, o celular usa a imagem do computador." },
     { "type": "text", "id": "titulo", "label": "Título", "default": "Feito para o seu dia a dia" },
     { "type": "text", "id": "subtitulo", "label": "Subtítulo", "default": "Conheça a coleção nova." },
+    { "type": "textarea", "id": "vantagens", "label": "Vantagens (opcional)", "info": "Uma por linha, até 3. Escreva só o que a loja cumpre." },
     { "type": "text", "id": "botao_texto", "label": "Texto do botão", "default": "Ver produtos" },
     { "type": "url", "id": "botao_link", "label": "Link do botão" },
     { "type": "text", "id": "botao_2_texto", "label": "Texto do segundo botão (opcional)" },
     { "type": "url", "id": "botao_2_link", "label": "Link do segundo botão" },
+    { "type": "header", "content": "Produto no banner" },
+    { "type": "checkbox", "id": "mostrar_produto", "label": "Mostrar um produto com preço", "default": true },
+    { "type": "product", "id": "produto", "label": "Produto" },
+    { "type": "collection", "id": "colecao_produto", "label": "Ou o primeiro disponível desta coleção", "info": "Vale quando nenhum produto foi escolhido." },
+    { "type": "header", "content": "Aparência" },
     {
       "type": "select", "id": "estilo", "label": "Estilo",
       "options": [

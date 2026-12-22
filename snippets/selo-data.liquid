@@ -1,0 +1,21 @@
+{%- comment -%} Selo da data comemorativa ligada. Sem data ligada, não escreve nada. {%- endcomment -%}
+{%- capture data_ativa -%}{% render 'data-comemorativa' %}{%- endcapture -%}
+{%- liquid
+  assign data_ativa = data_ativa | strip
+  assign texto_data = settings.data_texto
+  assign icone_data = 'estrela'
+  if data_ativa == 'natal'
+    assign icone_data = 'presente'
+  endif
+  if texto_data == blank
+    case data_ativa
+      when 'natal'
+        assign texto_data = 'data.natal' | t
+      when 'black_friday'
+        assign texto_data = 'data.black_friday' | t
+    endcase
+  endif
+-%}
+{%- if data_ativa != blank and texto_data != blank -%}
+  <p class="selo-data">{% render 'icone', nome: icone_data %}{{ texto_data | escape }}</p>
+{%- endif -%}

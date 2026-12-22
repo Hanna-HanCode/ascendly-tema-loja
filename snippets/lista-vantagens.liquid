@@ -1,0 +1,20 @@
+{%- comment -%}
+  Lista com sinal de visto, um item por linha do texto. Parâmetros: texto, limite (opcional),
+  classe (opcional: 'selos-topo' vira pílulas), rotulo (opcional: nome da lista para leitor de tela).
+{%- endcomment -%}
+{%- liquid
+  assign linhas = texto | newline_to_br | split: '<br />'
+  assign maximo = limite | default: 12
+  assign mostradas = 0
+-%}
+{%- if texto != blank -%}
+  <ul class="{{ classe | default: 'vantagens' }}" role="list"{% if rotulo != blank %} aria-label="{{ rotulo | escape }}"{% endif %}>
+    {%- for linha in linhas -%}
+      {%- assign item = linha | strip -%}
+      {%- if item != blank and mostradas < maximo -%}
+        {%- assign mostradas = mostradas | plus: 1 -%}
+        <li>{% render 'icone', nome: 'check' %}<span>{{ item | escape }}</span></li>
+      {%- endif -%}
+    {%- endfor -%}
+  </ul>
+{%- endif -%}

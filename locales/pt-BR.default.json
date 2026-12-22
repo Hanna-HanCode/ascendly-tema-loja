@@ -67,7 +67,10 @@
     "impostos": "Impostos incluídos.",
     "descricao": "Sobre o produto",
     "descricao_mais": "Ver descrição completa",
-    "descricao_menos": "Recolher descrição"
+    "descricao_menos": "Recolher descrição",
+    "adicionar": "Adicionar",
+    "barra": "Compra rápida",
+    "vantagens": "Destaques do produto"
   },
   "colecao": {
     "produtos": {
@@ -82,7 +85,8 @@
     "ate": "Até",
     "aplicar": "Aplicar",
     "vazia": "Nenhum produto encontrado com esses filtros.",
-    "todas": "Todas as coleções"
+    "todas": "Todas as coleções",
+    "selos": "Vantagens da loja"
   },
   "busca": {
     "titulo": "Busca",
@@ -150,5 +154,9 @@
     "dono_entrar": "Entrar com a senha da loja",
     "erro": "Senha incorreta.",
     "aviso_email": "Avise-me quando abrir"
+  },
+  "data": {
+    "natal": "Especial de Natal",
+    "black_friday": "Black Friday"
   }
 }

@@ -8,9 +8,14 @@
       assign tem_rede = true
     endif
   endfor
+  assign s = section.settings
+  assign tem_empresa = false
+  if s.empresa_nome != blank or s.empresa_cnpj != blank or s.empresa_endereco != blank or s.empresa_email != blank or s.empresa_telefone != blank
+    assign tem_empresa = true
+  endif
 -%}
 <footer class="rodape">
-  <div class="pagina rodape__grade">
+  <div class="pagina rodape__grade{% if tem_empresa %} rodape__grade--empresa{% endif %}">
     <div class="rodape__marca">
       {%- if settings.logo != blank and section.settings.mostrar_logo -%}
         {%- assign altura_logo = 150 | divided_by: settings.logo.aspect_ratio | round -%}
@@ -62,6 +67,19 @@
           {%- endfor -%}
         </ul>
       </nav>
+    {%- endif -%}
+
+    {%- if tem_empresa -%}
+      <div class="rodape__empresa">
+        <p class="rodape__titulo">{{ s.empresa_titulo | default: s.empresa_nome | escape }}</p>
+        <address>
+          {%- if s.empresa_nome != blank -%}<p>{{ s.empresa_nome | escape }}</p>{%- endif -%}
+          {%- if s.empresa_cnpj != blank -%}<p>CNPJ {{ s.empresa_cnpj | escape }}</p>{%- endif -%}
+          {%- if s.empresa_endereco != blank -%}<p>{{ s.empresa_endereco | escape | newline_to_br }}</p>{%- endif -%}
+          {%- if s.empresa_email != blank -%}<p><a class="rodape__link" href="mailto:{{ s.empresa_email | strip | escape }}">{{ s.empresa_email | escape }}</a></p>{%- endif -%}
+          {%- if s.empresa_telefone != blank -%}<p><a class="rodape__link" href="tel:{{ s.empresa_telefone | remove: ' ' | remove: '(' | remove: ')' | remove: '-' | escape }}">{{ s.empresa_telefone | escape }}</a></p>{%- endif -%}
+        </address>
+      </div>
     {%- endif -%}
   </div>
 
@@ -121,6 +139,14 @@
       "info": "Vazio usa o nome do menu.",
       "default": "Loja"
     },
+    { "type": "header", "content": "Dados da empresa", "info": "Loja virtual no Brasil tem de mostrar nome, CNPJ, endereço e contato. Só aparece o que for preenchido." },
+    { "type": "text", "id": "empresa_titulo", "label": "Título", "default": "Empresa" },
+    { "type": "text", "id": "empresa_nome", "label": "Razão social" },
+    { "type": "text", "id": "empresa_cnpj", "label": "CNPJ", "placeholder": "00.000.000/0001-00" },
+    { "type": "textarea", "id": "empresa_endereco", "label": "Endereço" },
+    { "type": "text", "id": "empresa_email", "label": "E-mail" },
+    { "type": "text", "id": "empresa_telefone", "label": "Telefone" },
+    { "type": "header", "content": "Pagamento" },
     {
       "type": "checkbox",
       "id": "mostrar_pagamentos",

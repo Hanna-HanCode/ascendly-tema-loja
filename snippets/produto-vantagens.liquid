@@ -1,0 +1,75 @@
+{%- comment -%}
+  Foto + lista de vantagens, tirada da primeira lista da descrição (o texto é o da loja; nada é inventado).
+  Parâmetros: produto, lista (HTML de dentro do <ul>), titulo.
+{%- endcomment -%}
+{%- liquid
+  assign foto = produto.featured_media
+  assign imagens = produto.media | where: 'media_type', 'image'
+  if imagens[1] != blank
+    assign foto = imagens[1]
+  endif
+  assign itens = lista | split: '<li'
+  assign alt_foto = foto.alt | default: produto.title
+-%}
+<section class="secao secao--apoio secao--vantagens">
+  <div class="pagina produto-vantagens">
+    {%- if foto != blank -%}
+      <div class="produto-vantagens__foto">
+        <div class="midia midia--quadrada">
+          {% render 'imagem', imagem: foto, tamanhos: '(min-width: 990px) 40vw, 100vw', alt: alt_foto %}
+        </div>
+      </div>
+    {%- endif -%}
+    <div class="produto-vantagens__texto">
+      <h2 class="titulo-2">{{ titulo }}</h2>
+      <ul class="produto-vantagens__lista" role="list">
+        {%- for bruto in itens offset: 1 -%}
+          {%- liquid
+            assign item = bruto | prepend: '<li' | replace: '<b>', '<strong>' | replace: '</b>', '</strong>'
+            assign nome = ''
+            assign texto = item | strip_html | strip
+            if item contains '</strong>'
+              assign inicio = item | split: '</strong>' | first
+              assign solto = inicio | split: '<strong' | first | strip_html | strip
+              if solto == blank
+                assign nome = inicio | strip_html | strip
+                assign corte = inicio | append: '</strong>'
+                assign texto = item | remove_first: corte | strip_html | strip
+                assign ponta = texto | slice: 0, 1
+                if ponta == ':' or ponta == '-' or ponta == '–'
+                  assign texto = texto | remove_first: ponta | strip
+                endif
+                assign fim = nome | slice: -1, 1
+                if fim == ':'
+                  assign tamanho = nome.size | minus: 1
+                  assign nome = nome | slice: 0, tamanho
+                endif
+              endif
+            endif
+            comment
+              Só acabamento: tira o ponto e vírgula do fim e começa com maiúscula.
+            endcomment
+            assign fim = texto | slice: -1, 1
+            if fim == ';'
+              assign tamanho = texto.size | minus: 1
+              assign texto = texto | slice: 0, tamanho
+            endif
+            if texto != blank
+              assign resto = texto | slice: 1, texto.size
+              assign texto = texto | slice: 0, 1 | upcase | append: resto
+            endif
+          -%}
+          {%- if nome != blank or texto != blank -%}
+            <li>
+              {% render 'icone', nome: 'check' %}
+              <div>
+                {%- if nome != blank -%}<strong>{{ nome }}</strong>{%- endif -%}
+                {%- if texto != blank -%}<span>{{ texto }}</span>{%- endif -%}
+              </div>
+            </li>
+          {%- endif -%}
+        {%- endfor -%}
+      </ul>
+    </div>
+  </div>
+</section>

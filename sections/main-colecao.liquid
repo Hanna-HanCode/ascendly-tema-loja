@@ -10,6 +10,8 @@
     {%- if s.mostrar_descricao and collection.description != blank -%}
       <div class="cabeca-pagina__descricao rte">{{ collection.description }}</div>
     {%- endif -%}
+    {%- assign rotulo_selos = 'colecao.selos' | t -%}
+    {% render 'lista-vantagens', texto: s.selos_texto, limite: 4, classe: 'selos-topo', rotulo: rotulo_selos %}
   </div>
 </header>
 <div class="pagina">
@@ -119,6 +121,7 @@
   "class": "secao secao-main-colecao",
   "settings": [
     { "type": "checkbox", "id": "mostrar_descricao", "label": "Mostrar a descrição da coleção", "default": true },
+    { "type": "textarea", "id": "selos_texto", "label": "Selos no topo (opcional)", "info": "Um por linha, até 4: frete, parcelas, troca. Escreva só o que a loja cumpre." },
     { "type": "checkbox", "id": "filtros", "label": "Mostrar filtros", "default": true },
     { "type": "range", "id": "por_pagina", "label": "Produtos por página", "min": 8, "max": 48, "step": 4, "default": 24 },
     {

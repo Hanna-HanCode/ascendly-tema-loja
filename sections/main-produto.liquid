@@ -45,14 +45,75 @@
     %}
   </div>
 </section>
-{%- if product.description != blank -%}
+{%- comment -%}
+  A primeira lista simples da descrição, com 3 itens ou mais, vira o bloco de vantagens e sai do texto.
+  Um título (ou frase terminada em dois-pontos) logo antes dela vira o título do bloco.
+{%- endcomment -%}
+{%- liquid
+  assign descricao = product.description
+  assign lista = ''
+  assign titulo_lista = ''
+  if section.settings.vantagens and descricao contains '<ul'
+    assign pedacos = descricao | split: '<ul'
+    assign antes = pedacos[0]
+    assign depois = pedacos[1]
+    if depois contains '</ul>' and depois contains '<li'
+      assign miolo = depois | split: '</ul>' | first
+      assign itens = miolo | split: '<li'
+      if itens.size > 3
+        assign lista = miolo
+        assign lista_inteira = '<ul' | append: miolo | append: '</ul>'
+        assign descricao = descricao | replace_first: lista_inteira, ''
+        assign antes_limpo = antes | strip
+        assign marcas = 'h2,h3,h4,p' | split: ','
+        for marca in marcas
+          assign abre = '<' | append: marca
+          assign fecha = '</' | append: marca | append: '>'
+          assign negativo = 0 | minus: fecha.size
+          assign final = antes_limpo | slice: negativo, fecha.size
+          if final == fecha
+            assign trecho = antes_limpo | split: abre | last | prepend: abre
+            assign texto_trecho = trecho | strip_html | strip
+            assign ponta = texto_trecho | slice: -1, 1
+            if texto_trecho != blank and texto_trecho.size <= 90
+              if marca != 'p' or ponta == ':'
+                assign titulo_lista = texto_trecho
+                if ponta == ':'
+                  assign tamanho = titulo_lista.size | minus: 1
+                  assign titulo_lista = titulo_lista | slice: 0, tamanho
+                endif
+                assign descricao = descricao | replace_first: trecho, ''
+              endif
+            endif
+            break
+          endif
+        endfor
+      endif
+    endif
+  endif
+  if section.settings.vantagens_titulo != blank
+    assign titulo_lista = section.settings.vantagens_titulo | escape
+  elsif titulo_lista == blank
+    assign titulo_lista = 'produto.vantagens' | t
+  endif
+  assign descricao_texto = descricao | strip_html | strip
+-%}
+{%- if lista != blank -%}
+  {% render 'produto-vantagens', produto: product, lista: lista, titulo: titulo_lista %}
+{%- endif -%}
+{%- if descricao_texto != blank or descricao contains '<img' or descricao contains '<iframe' or descricao contains '<video' -%}
   <section class="secao secao--descricao">
     <div class="pagina">
       <h2 class="titulo-2">{{ 'produto.descricao' | t }}</h2>
-      <div class="produto-descricao rte" id="descricao-{{ section.id }}" data-recolher>{% render 'descricao-produto', produto: product %}</div>
+      <div class="produto-descricao rte" id="descricao-{{ section.id }}" data-recolher>{% render 'descricao-produto', produto: product, html: descricao %}</div>
       <button type="button" class="botao botao--contorno produto-descricao__botao" data-recolher-botao aria-controls="descricao-{{ section.id }}" aria-expanded="false" data-mais="{{ 'produto.descricao_mais' | t }}" data-menos="{{ 'produto.descricao_menos' | t }}" hidden>{{ 'produto.descricao_mais' | t }}</button>
     </div>
   </section>
+{%- endif -%}
+
+{%- if section.settings.barra_compra and product.available -%}
+  {%- assign id_form = 'produto-form-' | append: section.id -%}
+  {% render 'barra-compra', produto: product, id_form: id_form %}
 {%- endif -%}
 
 <script type="application/ld+json">
@@ -70,7 +131,10 @@
     {
       "type": "textarea", "id": "selos_texto", "label": "Selos de confiança",
       "info": "Um por linha. Aparecem com um sinal de visto embaixo do botão. Escreva só o que a loja cumpre (frete, troca, prazo)."
-    }
+    },
+    { "type": "checkbox", "id": "barra_compra", "label": "Barra de compra fixa no celular", "info": "Aparece quando o botão de comprar sai da tela.", "default": true },
+    { "type": "checkbox", "id": "vantagens", "label": "Destacar a lista de vantagens da descrição", "info": "A primeira lista da descrição, com 3 itens ou mais, vira um bloco com foto.", "default": true },
+    { "type": "text", "id": "vantagens_titulo", "label": "Título das vantagens (opcional)", "info": "Vazio usa o título que vem antes da lista na descrição." }
   ],
   "blocks": [
     {

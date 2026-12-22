@@ -56,6 +56,21 @@ ok(inicio.order.length === receita.inicio.length, 'cada seção da receita vira 
 ok(inicio.sections.banner_1.settings.botao_link === 'shopify://collections/velas-de-soja', 'link de coleção vira shopify://collections/...')
 ok(!JSON.stringify(inicio).includes('"type": "html"') && !Object.values(inicio.sections).some((s) => s.type === 'depoimentos'), 'nenhuma seção livre nem depoimento na saída')
 
+const produto = JSON.parse(saida['templates/product.json'])
+const colecao = JSON.parse(saida['templates/collection.json'])
+const titulos = receita.inicio.find((s) => s.tipo === 'beneficios').itens.map((i) => i.titulo)
+ok(produto.sections.main.settings.selos_texto === titulos.join('\n') && colecao.sections.main.settings.selos_texto === titulos.join('\n'), 'selos do produto e da coleção são os benefícios da receita')
+ok(produto.sections.perguntas && produto.sections.beneficios && produto.order.at(-1) === 'relacionados', 'página de produto leva benefícios e perguntas da receita')
+{
+  const r = copia(); r.inicio = r.inicio.filter((s) => !['beneficios', 'faq'].includes(s.tipo))
+  const s = receitaParaArquivos(r, contexto)
+  const p = JSON.parse(s['templates/product.json'])
+  ok(!p.sections.beneficios && !p.sections.perguntas && p.sections.main.settings.selos_texto === '', 'sem benefício nem pergunta na receita, nada é prometido no produto')
+  r.rodape = { empresa: { nome: 'Loja Exemplo Ltda', cnpj: '00.000.000/0001-00' } }
+  const e = JSON.parse(receitaParaArquivos(r, contexto)['sections/footer-group.json']).sections.rodape.settings
+  ok(e.empresa_nome === 'Loja Exemplo Ltda' && !('empresa_email' in e), 'dados da empresa vão ao rodapé só com o que veio')
+}
+
 console.log('Funções auxiliares')
 ok(paraRichtext('a <b>\n\nc') === '<p>a &lt;b&gt;</p><p>c</p>', 'texto vira parágrafos e escapa HTML')
 ok(paraUrl('/policies/shipping-policy') === '/policies/shipping-policy', 'link de política fica como está')
@@ -70,6 +85,9 @@ recusa((r) => { r.identidade.cores.destaque_texto = '#A0522D' }, 'texto do botã
 recusa((r) => { r.inicio[0].botao_link = '/collections/nao-existe' }, 'não existe neste lançamento', 'link para coleção inexistente')
 recusa((r) => { r.inicio[3].itens[0].icone = 'foguete' }, 'não está na lista de ícones', 'ícone fora da lista')
 recusa((r) => { r.inicio[1].colecoes = ['velas-de-soja'] }, 'de 2 a 6 coleções', 'grade com 1 coleção')
+
+recusa((r) => { r.rodape = { empresa: { cnpj: '[preencher]' } } }, 'texto de preencher', 'CNPJ por preencher')
+recusa((r) => { r.inicio[0].vantagens = ['a', 'b', 'c', 'd'] }, 'até 3 textos', '4 vantagens no banner')
 
 console.log(falhas ? `\n${falhas} falha(s)` : '\ntudo certo')
 process.exit(falhas ? 1 : 0)

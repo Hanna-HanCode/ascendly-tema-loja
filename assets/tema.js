@@ -135,6 +135,29 @@
     const preco = bloco.querySelector('[data-produto-preco]');
     const erro = bloco.querySelector('[data-produto-erro]');
     const textos = produto.textos;
+    // A barra fixa do celular só existe na página de produto e segue a variante escolhida.
+    const barra = bloco.dataset.atualizarUrl === 'sim' ? document.querySelector('[data-barra-compra]') : null;
+    const barraBotao = barra?.querySelector('[data-barra-botao]');
+    const atualizarBarra = (variante) => {
+      if (!barra) return;
+      const disponivel = Boolean(variante?.disponivel);
+      const rotulo = !variante ? textos.indisponivel : disponivel ? textos.comprar : textos.esgotado;
+      barraBotao.disabled = !disponivel;
+      barraBotao.textContent = disponivel ? barraBotao.dataset.texto : rotulo;
+      barraBotao.setAttribute('aria-label', rotulo);
+      if (!variante) return;
+      barra.querySelector('[data-barra-preco]').innerHTML = variante.preco_html;
+      if (produto.variantes.length > 1) barra.querySelector('[data-barra-nome]').textContent = variante.nome;
+      const miniatura = variante.midia_id && bloco.querySelector(`[data-miniatura="${variante.midia_id}"] img`);
+      const foto = barra.querySelector('img');
+      if (miniatura && foto) { foto.removeAttribute('srcset'); foto.src = miniatura.src; }
+    };
+    // Tudo abaixo da tela conta como visível: a barra só aparece com o botão acima dela, mesmo num salto de rolagem.
+    if (barra && botao && window.IntersectionObserver) {
+      new IntersectionObserver(([entrada]) => {
+        barra.hidden = entrada.isIntersecting;
+      }, { rootMargin: '0px 0px 1000000px 0px' }).observe(botao);
+    }
 
     const escolher = () => {
       const escolhidas = [...form.querySelectorAll('[data-opcao]')].map(
@@ -143,6 +166,7 @@
       const variante = produto.variantes.find((v) => v.opcoes.every((o, i) => o === escolhidas[i]));
       if (!variante) {
         if (botao) { botao.disabled = true; botao.textContent = textos.indisponivel; }
+        atualizarBarra(null);
         return;
       }
       campoVariante.value = variante.id;
@@ -151,6 +175,7 @@
         botao.textContent = variante.disponivel ? textos.comprar : textos.esgotado;
       }
       if (preco) preco.innerHTML = variante.preco_html;
+      atualizarBarra(variante);
       if (variante.midia_id) mostrarMidia(variante.midia_id);
       if (bloco.dataset.atualizarUrl === 'sim') {
         const url = new URL(window.location.href);
@@ -177,6 +202,7 @@
       e.preventDefault();
       if (erro) erro.hidden = true;
       botao?.setAttribute('aria-busy', 'true');
+      barraBotao?.setAttribute('aria-busy', 'true');
       try {
         const resposta = await fetch(`${window.Shopify?.routes?.root || '/'}cart/add.js`, {
           method: 'POST',
@@ -189,9 +215,10 @@
         atualizarContador(carrinho.item_count);
         mostrarAviso(`<span>${textos.adicionado}</span><a href="${textos.url_carrinho}">${textos.ver_carrinho}</a>`);
       } catch (falha) {
-        if (erro) { erro.textContent = falha.message; erro.hidden = false; }
+        if (erro) { erro.textContent = falha.message; erro.hidden = false; if (barra && !barra.hidden) erro.scrollIntoView({ block: 'center' }); }
       } finally {
         botao?.removeAttribute('aria-busy');
+        barraBotao?.removeAttribute('aria-busy');
       }
     });
   });

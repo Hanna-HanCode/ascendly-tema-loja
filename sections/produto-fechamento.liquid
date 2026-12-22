@@ -1,0 +1,46 @@
+{%- assign s = section.settings -%}
+{%- if product.available -%}
+  <section class="secao superficie-{{ s.cor }} secao--destaque">
+    <div class="pagina fechamento">
+      {%- if product.featured_media != blank -%}
+        <div class="fechamento__foto">
+          <div class="midia midia--quadrada">{% render 'imagem', imagem: product.featured_media, tamanhos: '(min-width: 750px) 20rem, 60vw', alt: '' %}</div>
+        </div>
+      {%- endif -%}
+      <div class="fechamento__texto">
+        {%- if s.titulo != blank -%}<h2 class="titulo-2">{{ s.titulo | escape }}</h2>{%- endif -%}
+        <p class="fechamento__nome">{{ product.title | escape }}</p>
+        <div class="fechamento__preco">{% render 'preco', produto: product %}</div>
+        {% render 'lista-vantagens', texto: s.vantagens, limite: 4 %}
+        <a class="botao" href="#comprar">{{ s.botao_texto | default: 'Comprar' | escape }}</a>
+      </div>
+    </div>
+  </section>
+{%- endif -%}
+
+{% schema %}
+{
+  "name": "Fechamento do produto",
+  "tag": "div",
+  "class": "secao-fechamento",
+  "enabled_on": { "templates": ["product"] },
+  "settings": [
+    { "type": "paragraph", "content": "Repete a foto, o preço e o botão no fim da página. Some quando o produto está esgotado." },
+    { "type": "text", "id": "titulo", "label": "Título", "default": "Pronto para levar o seu?" },
+    { "type": "textarea", "id": "vantagens", "label": "Vantagens (opcional)", "info": "Uma por linha, até 4. Escreva só o que a loja cumpre." },
+    { "type": "text", "id": "botao_texto", "label": "Texto do botão", "default": "Quero o meu" },
+    {
+      "type": "select", "id": "cor", "label": "Cor do fundo",
+      "options": [
+        { "value": "destaque", "label": "Cor de destaque" },
+        { "value": "apoio", "label": "Cor de apoio" },
+        { "value": "escura", "label": "Cor do texto" }
+      ],
+      "default": "destaque"
+    }
+  ],
+  "presets": [
+    { "name": "Fechamento do produto" }
+  ]
+}
+{% endschema %}

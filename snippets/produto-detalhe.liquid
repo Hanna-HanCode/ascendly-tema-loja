@@ -50,7 +50,7 @@
     {%- endif -%}
   </div>
 
-  <div class="produto__info">
+  <div class="produto__info"{% if atualizar_url %} id="comprar"{% endif %}>
     <div>
       <{{ tag_titulo }} class="produto__titulo titulo-produto">{{ produto.title | escape }}</{{ tag_titulo }}>
     </div>
@@ -155,6 +155,7 @@
           {%- capture preco_html -%}{% render 'preco', produto: produto, variante: v %}{%- endcapture -%}
           {
             "id": {{ v.id }},
+            "nome": {{ v.title | json }},
             "opcoes": {{ v.options | json }},
             "disponivel": {{ v.available | json }},
             "midia_id": {{ v.featured_media.id | default: 'null' }},

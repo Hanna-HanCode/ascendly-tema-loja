@@ -1,4 +1,5 @@
 {%- assign s = section.settings -%}
+{%- if section.blocks.size > 0 or request.design_mode -%}
 <section class="secao{% if s.formato != 'blocos' %} secao--faixa{% endif %}{% if s.fundo == 'apoio' %} secao--apoio{% endif %}">
   <div class="pagina">
     {% render 'topo-secao', titulo: s.titulo, centro: true %}
@@ -12,11 +13,12 @@
           </li>
         {%- endfor -%}
       </ul>
-    {%- elsif request.design_mode -%}
+    {%- else -%}
       <p class="vazio">{{ 'secoes.vazio.beneficios' | t }}</p>
     {%- endif -%}
   </div>
 </section>
+{%- endif -%}
 
 {% schema %}
 {

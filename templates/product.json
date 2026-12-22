@@ -1,7 +1,8 @@
 {
   "sections": {
     "main": { "type": "main-produto", "settings": {} },
+    "fechamento": { "type": "produto-fechamento", "settings": {} },
     "relacionados": { "type": "produtos-relacionados", "settings": {} }
   },
-  "order": ["main", "relacionados"]
+  "order": ["main", "fechamento", "relacionados"]
 }
