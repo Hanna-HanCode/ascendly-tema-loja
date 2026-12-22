@@ -2,14 +2,17 @@
   assign s = section.settings
   assign por_pagina = s.por_pagina
 -%}
-<div class="pagina">
-  <header class="cabeca-pagina">
+{%- assign todas = 'colecao.todas' | t -%}
+<header class="cabeca-faixa">
+  <div class="pagina">
+    {% render 'trilha', titulo: collection.title, meio_titulo: todas, meio_url: routes.collections_url %}
     <h1>{{ collection.title | escape }}</h1>
     {%- if s.mostrar_descricao and collection.description != blank -%}
       <div class="cabeca-pagina__descricao rte">{{ collection.description }}</div>
     {%- endif -%}
-  </header>
-
+  </div>
+</header>
+<div class="pagina">
   {%- paginate collection.products by por_pagina -%}
     <form class="barra-lista" action="{{ collection.url }}" method="get">
       {%- if s.filtros and collection.filters.size > 0 -%}
@@ -85,7 +88,10 @@
     {%- endif -%}
 
     {%- if collection.products.size > 0 -%}
-      <ul class="grade-produtos{% if s.colunas == '4' %} grade-produtos--4{% endif %}" role="list">
+      {%- comment -%} Só ajusta quando tudo cabe numa página: na paginação as colunas não podem mudar. {%- endcomment -%}
+      {%- assign mostrados = 0 -%}
+      {%- if paginate.pages <= 1 -%}{%- assign mostrados = collection.products.size -%}{%- endif -%}
+      <ul class="grade-produtos {% render 'colunas-grade', colunas: s.colunas, mostrados: mostrados %}" role="list">
         {%- for produto in collection.products -%}
           {%- liquid
             assign carregar = 'lazy'

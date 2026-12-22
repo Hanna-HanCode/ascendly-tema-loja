@@ -1,9 +1,9 @@
 {%- assign s = section.settings -%}
-<section class="secao{% if s.fundo == 'apoio' %} secao--apoio{% endif %}">
+<section class="secao{% if s.formato != 'blocos' %} secao--faixa{% endif %}{% if s.fundo == 'apoio' %} secao--apoio{% endif %}">
   <div class="pagina">
     {% render 'topo-secao', titulo: s.titulo, centro: true %}
     {%- if section.blocks.size > 0 -%}
-      <ul class="beneficios{% if s.alinhamento == 'centro' %} beneficios--centro{% endif %}" role="list">
+      <ul class="beneficios{% if s.formato != 'blocos' %} beneficios--faixa{% elsif s.alinhamento == 'centro' %} beneficios--centro{% endif %}" role="list">
         {%- for bloco in section.blocks limit: 4 -%}
           <li class="beneficio" {{ bloco.shopify_attributes }}>
             <span class="beneficio__icone">{% render 'icone', nome: bloco.settings.icone %}</span>
@@ -27,7 +27,12 @@
   "settings": [
     { "type": "text", "id": "titulo", "label": "Título (opcional)" },
     {
-      "type": "select", "id": "alinhamento", "label": "Alinhamento",
+      "type": "select", "id": "formato", "label": "Formato",
+      "options": [ { "value": "faixa", "label": "Faixa (ícone ao lado do texto)" }, { "value": "blocos", "label": "Blocos (ícone em cima)" } ],
+      "default": "faixa"
+    },
+    {
+      "type": "select", "id": "alinhamento", "label": "Alinhamento", "info": "Vale para os blocos.",
       "options": [ { "value": "centro", "label": "Centralizado" }, { "value": "esquerda", "label": "À esquerda" } ],
       "default": "centro"
     },

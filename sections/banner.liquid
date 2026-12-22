@@ -8,12 +8,16 @@
   if section.index == 1
     assign carregar = 'eager'
   endif
+  assign tamanhos_banner = '100vw'
+  if s.estilo != 'sobreposto'
+    assign tamanhos_banner = '(min-width: 990px) 50vw, 100vw'
+  endif
   assign escurecer = s.escurecer | divided_by: 100.0
 -%}
-<section class="banner banner--{{ s.altura }}{% if s.alinhamento == 'centro' %} banner--centro{% endif %}{% if tem_celular %} banner--tem-celular{% endif %}" style="--banner-escurecer: {{ escurecer }}">
+<section class="banner banner--{{ s.estilo }} banner--{{ s.altura }}{% if s.alinhamento == 'centro' %} banner--centro{% endif %}{% if tem_celular %} banner--tem-celular{% endif %}" style="--banner-escurecer: {{ escurecer }}">
   <div class="banner__midia">
     {%- if s.imagem != blank -%}
-      {% render 'imagem', imagem: s.imagem, tamanhos: '100vw', carregar: carregar, classe: 'banner__img-computador', alt: s.imagem.alt %}
+      {% render 'imagem', imagem: s.imagem, tamanhos: tamanhos_banner, carregar: carregar, classe: 'banner__img-computador', alt: s.imagem.alt %}
       {%- if tem_celular -%}
         {% render 'imagem', imagem: s.imagem_celular, tamanhos: '100vw', carregar: carregar, classe: 'banner__img-celular', larguras: '375, 550, 750, 1100', alt: s.imagem_celular.alt %}
       {%- endif -%}
@@ -21,7 +25,7 @@
       {{ 'lifestyle-1' | placeholder_svg_tag: 'placeholder' }}
     {%- endif -%}
   </div>
-  <div class="pagina banner__conteudo">
+  <div class="banner__conteudo {% if s.estilo == 'sobreposto' %}pagina{% else %}superficie-{{ s.cor_painel }}{% endif %}">
     <div class="banner__texto">
       {%- if s.titulo != blank -%}
         <h2 class="banner__titulo titulo-1">{{ s.titulo | escape }}</h2>
@@ -58,6 +62,23 @@
     { "type": "text", "id": "botao_2_texto", "label": "Texto do segundo botão (opcional)" },
     { "type": "url", "id": "botao_2_link", "label": "Link do segundo botão" },
     {
+      "type": "select", "id": "estilo", "label": "Estilo",
+      "options": [
+        { "value": "dividido", "label": "Texto ao lado da foto" },
+        { "value": "sobreposto", "label": "Texto sobre a foto" }
+      ],
+      "default": "dividido"
+    },
+    {
+      "type": "select", "id": "cor_painel", "label": "Cor do painel de texto", "info": "Vale para o texto ao lado da foto.",
+      "options": [
+        { "value": "destaque", "label": "Cor de destaque" },
+        { "value": "apoio", "label": "Cor de apoio" },
+        { "value": "escura", "label": "Cor do texto" }
+      ],
+      "default": "destaque"
+    },
+    {
       "type": "select", "id": "altura", "label": "Altura",
       "options": [
         { "value": "pequeno", "label": "Baixa" },
@@ -74,7 +95,7 @@
       ],
       "default": "esquerda"
     },
-    { "type": "range", "id": "escurecer", "label": "Escurecer a imagem", "info": "Deixa o texto legível sobre fotos claras.", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 40 }
+    { "type": "range", "id": "escurecer", "label": "Escurecer a imagem", "info": "Vale para o texto sobre a foto. Deixa o texto legível sobre fotos claras.", "min": 0, "max": 80, "step": 5, "unit": "%", "default": 40 }
   ],
   "presets": [
     { "name": "Banner principal" }

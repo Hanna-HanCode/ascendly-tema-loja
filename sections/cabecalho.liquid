@@ -70,32 +70,17 @@
       </a>
     </{{ tag_logo }}>
 
-    {%- if menu.links.size > 0 -%}
-      <nav class="cabecalho__nav" aria-label="{{ 'cabecalho.menu' | t }}">
-        <ul class="cabecalho__menu" role="list">
-          {%- for link in menu.links -%}
-            <li class="cabecalho__item">
-              {%- if link.links.size > 0 -%}
-                <details class="cabecalho__submenu" data-submenu>
-                  <summary class="cabecalho__link{% if link.child_active or link.active %} cabecalho__link--ativo{% endif %}">{{ link.title | escape }}</summary>
-                  <ul class="cabecalho__lista-filhos" role="list">
-                    {%- for filho in link.links -%}
-                      <li><a class="cabecalho__link-filho" href="{{ filho.url }}"{% if filho.current %} aria-current="page"{% endif %}>{{ filho.title | escape }}</a></li>
-                    {%- endfor -%}
-                  </ul>
-                </details>
-              {%- else -%}
-                <a class="cabecalho__link{% if link.active %} cabecalho__link--ativo{% endif %}" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
-              {%- endif -%}
-            </li>
-          {%- endfor -%}
-        </ul>
-      </nav>
+    {%- if section.settings.mostrar_busca -%}
+      <form class="cabecalho__busca" action="{{ routes.search_url }}" method="get" role="search">
+        <label class="visualmente-oculto" for="busca-cabecalho">{{ 'busca.campo' | t }}</label>
+        <input id="busca-cabecalho" type="search" name="q" placeholder="{{ 'busca.campo' | t }}" value="{{ search.terms | escape }}">
+        <button type="submit" class="cabecalho__busca-botao" aria-label="{{ 'busca.botao' | t }}">{% render 'icone', nome: 'busca' %}</button>
+      </form>
     {%- endif -%}
 
     <div class="cabecalho__acoes">
       {%- if section.settings.mostrar_busca -%}
-        <a class="botao-icone" href="{{ routes.search_url }}" aria-label="{{ 'cabecalho.buscar' | t }}">
+        <a class="botao-icone cabecalho__busca-icone" href="{{ routes.search_url }}" aria-label="{{ 'cabecalho.buscar' | t }}">
           {% render 'icone', nome: 'busca' %}
         </a>
       {%- endif -%}
@@ -114,6 +99,36 @@
       </a>
     </div>
   </div>
+
+  {%- if menu.links.size > 0 -%}
+    <nav class="cabecalho__nav" data-nav aria-label="{{ 'cabecalho.menu' | t }}">
+      <div class="pagina"><ul class="cabecalho__menu" role="list" data-nav-lista>
+        {%- for link in menu.links -%}
+          <li class="cabecalho__item">
+            {%- if link.links.size > 0 -%}
+              <details class="cabecalho__submenu" data-submenu>
+                <summary class="cabecalho__link{% if link.child_active or link.active %} cabecalho__link--ativo{% endif %}">{{ link.title | escape }}</summary>
+                <ul class="cabecalho__lista-filhos" role="list">
+                  {%- for filho in link.links -%}
+                    <li><a class="cabecalho__link-filho" href="{{ filho.url }}"{% if filho.current %} aria-current="page"{% endif %}>{{ filho.title | escape }}</a></li>
+                  {%- endfor -%}
+                </ul>
+              </details>
+            {%- else -%}
+              <a class="cabecalho__link{% if link.active %} cabecalho__link--ativo{% endif %}" href="{{ link.url }}"{% if link.current %} aria-current="page"{% endif %}>{{ link.title | escape }}</a>
+            {%- endif -%}
+          </li>
+        {%- endfor -%}
+        {%- comment -%} Recebe pelo JS os links que não cabem na linha. {%- endcomment -%}
+        <li class="cabecalho__item cabecalho__item--mais" data-nav-mais hidden>
+          <details class="cabecalho__submenu" data-submenu>
+            <summary class="cabecalho__link">{{ 'cabecalho.mais' | t }}</summary>
+            <ul class="cabecalho__lista-filhos" role="list" data-nav-sobra></ul>
+          </details>
+        </li>
+      </ul></div>
+    </nav>
+  {%- endif -%}
 </header>
 
 {% schema %}

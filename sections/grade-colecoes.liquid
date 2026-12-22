@@ -21,6 +21,10 @@
       assign tem_colecao = true
     endif
   endfor
+  assign mosaico = false
+  if s.arranjo != 'grade' and total != 4
+    assign mosaico = true
+  endif
   if s.formato == 'retrato'
     assign classe_midia = 'midia midia--retrato'
   else
@@ -36,7 +40,7 @@
       <p class="vazio">{{ 'secoes.vazio.colecoes' | t }}</p>
     {%- endif -%}
 
-    <ul class="grade-colecoes grade-colecoes--{{ total }}" role="list">
+    <ul class="grade-colecoes {% if mosaico %}grade-colecoes--mosaico {% endif %}grade-colecoes--{{ total }}" role="list">
       {%- for bloco in section.blocks limit: 6 -%}
         {%- assign colecao = bloco.settings.colecao -%}
         <li {{ bloco.shopify_attributes }}>
@@ -44,7 +48,13 @@
             <a class="cartao-colecao" href="{{ colecao.url }}">
               <div class="{{ classe_midia }}">
                 {%- assign foto = bloco.settings.imagem | default: colecao.featured_image | default: colecao.products.first.featured_media -%}
-                {% render 'imagem', imagem: foto, tamanhos: tamanhos, alt: colecao.title, placeholder: 'collection-1' %}
+                {%- liquid
+                  assign tamanhos_foto = tamanhos
+                  if mosaico and forloop.first
+                    assign tamanhos_foto = '(min-width: 750px) 66vw, 72vw'
+                  endif
+                -%}
+                {% render 'imagem', imagem: foto, tamanhos: tamanhos_foto, alt: colecao.title, placeholder: 'collection-1' %}
               </div>
               <span class="cartao-colecao__nome">{{ colecao.title | escape }}{% render 'icone', nome: 'seta' %}</span>
             </a>
@@ -81,7 +91,12 @@
     { "type": "text", "id": "titulo", "label": "Título", "default": "Compre por categoria" },
     { "type": "text", "id": "link_texto", "label": "Texto do link para todas as coleções", "default": "Ver todas" },
     {
-      "type": "select", "id": "formato", "label": "Formato das fotos",
+      "type": "select", "id": "arranjo", "label": "Arranjo", "info": "O mosaico deixa a primeira coleção maior. Com 4 coleções, vale a grade.",
+      "options": [ { "value": "mosaico", "label": "Mosaico" }, { "value": "grade", "label": "Grade" } ],
+      "default": "mosaico"
+    },
+    {
+      "type": "select", "id": "formato", "label": "Formato das fotos", "info": "Vale para a grade.",
       "options": [ { "value": "quadrada", "label": "Quadrada" }, { "value": "retrato", "label": "Retrato" } ],
       "default": "retrato"
     },

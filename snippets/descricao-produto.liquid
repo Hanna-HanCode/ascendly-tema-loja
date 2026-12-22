@@ -1,0 +1,26 @@
+{%- comment -%}
+  Descrição do produto com as fotos arrumadas: as importadas costumam vir sem texto alternativo e sem
+  carregamento sob demanda. Só completa o que falta; não mexe no alt que já existe. Parâmetro: produto
+{%- endcomment -%}
+{%- liquid
+  assign alt_padrao = produto.title | escape
+  assign partes = produto.description | split: '<img'
+-%}
+{%- for parte in partes -%}
+  {%- if forloop.first -%}
+    {{- parte -}}
+  {%- else -%}
+    {%- liquid
+      assign atributos = parte | split: '>' | first
+      assign extra = ''
+      unless atributos contains 'alt='
+        assign extra = extra | append: ' alt="' | append: alt_padrao | append: '"'
+      endunless
+      unless atributos contains 'loading='
+        assign extra = extra | append: ' loading="lazy"'
+      endunless
+      assign foto = '<img' | append: extra | append: parte
+    -%}
+    {{ foto }}
+  {%- endif -%}
+{%- endfor -%}

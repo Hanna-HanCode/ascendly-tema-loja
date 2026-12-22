@@ -14,13 +14,16 @@
   assign tag = titulo_tag | default: 'h3'
   assign tamanhos_cartao = tamanhos | default: '(min-width: 990px) 25vw, (min-width: 750px) 33vw, 50vw'
 -%}
-<div class="cartao-produto">
+<div class="cartao-produto{% if produto != blank and produto.available == false %} cartao-produto--esgotado{% endif %}">
   <div class="cartao-produto__midia">
     {%- if produto != blank -%}
       {%- if produto.available == false -%}
         <span class="cartao-produto__selo cartao-produto__selo--esgotado">{{ 'produto.esgotado' | t }}</span>
       {%- elsif produto.compare_at_price > produto.price -%}
-        <span class="cartao-produto__selo">{{ 'produto.promo' | t }}</span>
+        {%- liquid
+          assign economia = produto.compare_at_price | minus: produto.price | times: 100.0 | divided_by: produto.compare_at_price | floor
+        -%}
+        <span class="cartao-produto__selo">{% if economia > 0 %}<span class="visualmente-oculto">{{ 'produto.promo' | t }}: </span>-{{ economia }}%{% else %}{{ 'produto.promo' | t }}{% endif %}</span>
       {%- endif -%}
       <div class="{{ classe_midia }}"{% if settings.proporcao_imagem == 'original' and produto.featured_media %} style="aspect-ratio: {{ produto.featured_media.aspect_ratio }}"{% endif %}>
         {% render 'imagem', imagem: produto.featured_media, tamanhos: tamanhos_cartao, carregar: carregar, alt: produto.title, placeholder: 'product-1' %}

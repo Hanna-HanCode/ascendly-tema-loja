@@ -1,9 +1,11 @@
 {%- assign s = section.settings -%}
-<section class="secao{% if s.fundo == 'apoio' %} secao--apoio{% endif %}">
+<section class="secao{% if s.cor_marca %} secao--destaque superficie-destaque{% elsif s.fundo == 'apoio' %} secao--apoio{% endif %}">
   <div class="pagina">
     <div class="newsletter">
+      <div class="newsletter__texto">
       {%- if s.titulo != blank -%}<h2 class="titulo-2">{{ s.titulo | escape }}</h2>{%- endif -%}
       {%- if s.texto != blank -%}<div class="rte texto-suave">{{ s.texto }}</div>{%- endif -%}
+      </div>
       {%- form 'customer', class: 'newsletter__form', id: 'newsletter-form' -%}
         <input type="hidden" name="contact[tags]" value="newsletter">
         {%- if form.posted_successfully? -%}
@@ -29,6 +31,7 @@
   "settings": [
     { "type": "text", "id": "titulo", "label": "Título", "default": "Receba as novidades" },
     { "type": "richtext", "id": "texto", "label": "Texto", "default": "<p>Lançamentos e ofertas direto no seu e-mail.</p>" },
+    { "type": "checkbox", "id": "cor_marca", "label": "Usar a cor de destaque no fundo", "default": true },
     {
       "type": "select", "id": "fundo", "label": "Fundo",
       "options": [ { "value": "normal", "label": "Cor de fundo" }, { "value": "apoio", "label": "Cor de apoio" } ],

@@ -7,7 +7,9 @@
     "anterior": "Anterior",
     "proxima": "Próxima",
     "paginacao": "Paginação",
-    "ver_tudo": "Ver tudo"
+    "ver_tudo": "Ver tudo",
+    "inicio": "Início",
+    "trilha": "Caminho da página"
   },
   "cabecalho": {
     "abrir_menu": "Abrir menu",
@@ -20,7 +22,8 @@
     "itens_no_carrinho": {
       "one": "{{ count }} item no carrinho",
       "other": "{{ count }} itens no carrinho"
-    }
+    },
+    "mais": "Mais"
   },
   "rodape": {
     "rede": "{{ rede }} da loja",
@@ -61,7 +64,10 @@
     "ver_produto": "Ver produto",
     "compartilhar": "Compartilhar",
     "sku": "Código: {{ sku }}",
-    "impostos": "Impostos incluídos."
+    "impostos": "Impostos incluídos.",
+    "descricao": "Sobre o produto",
+    "descricao_mais": "Ver descrição completa",
+    "descricao_menos": "Recolher descrição"
   },
   "colecao": {
     "produtos": {

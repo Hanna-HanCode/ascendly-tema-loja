@@ -1,7 +1,7 @@
 {%- comment -%}
   Galeria + informações + formulário de compra. Usado na página de produto e na seção "Produto em destaque".
   Parâmetros: produto, secao (a seção que chamou), titulo_tag ('h1' na página de produto), mostrar_descricao,
-  mostrar_selos, atualizar_url (true só na página de produto), carregar.
+  mostrar_selos, mostrar_pagamentos, atualizar_url (true só na página de produto), carregar.
 {%- endcomment -%}
 {%- liquid
   assign variante = produto.selected_or_first_available_variant
@@ -52,7 +52,7 @@
 
   <div class="produto__info">
     <div>
-      <{{ tag_titulo }} class="produto__titulo titulo-2">{{ produto.title | escape }}</{{ tag_titulo }}>
+      <{{ tag_titulo }} class="produto__titulo titulo-produto">{{ produto.title | escape }}</{{ tag_titulo }}>
     </div>
     <div class="produto__preco" data-produto-preco>{% render 'preco', produto: produto, variante: variante %}</div>
 
@@ -87,6 +87,7 @@
         <input type="hidden" name="id" value="{{ variante.id }}" data-sem-js>
       {%- endunless -%}
 
+      <div class="produto__compra{% if mostrar_pagamento_rapido %} produto__compra--empilhada{% endif %}">
       <div class="campo">
         <label for="quantidade-{{ secao.id }}">{{ 'produto.quantidade' | t }}</label>
         <div class="quantidade">
@@ -103,7 +104,19 @@
         {%- if mostrar_pagamento_rapido -%}{{ form | payment_button }}{%- endif -%}
         <p class="produto__erro" role="alert" data-produto-erro hidden></p>
       </div>
+      </div>
     {%- endform -%}
+
+    {%- if mostrar_pagamentos and shop.enabled_payment_types.size > 0 -%}
+      <div class="produto__pagamentos">
+        <p>{{ 'rodape.pagamentos' | t }}</p>
+        <ul class="rodape__pagamentos" role="list">
+          {%- for tipo in shop.enabled_payment_types -%}
+            <li>{{ tipo | payment_type_svg_tag: class: 'icone-pagamento' }}</li>
+          {%- endfor -%}
+        </ul>
+      </div>
+    {%- endif -%}
 
     {%- if mostrar_selos and secao.settings.selos_texto != blank -%}
       <ul class="produto__selos" role="list">

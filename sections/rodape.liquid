@@ -12,7 +12,14 @@
 <footer class="rodape">
   <div class="pagina rodape__grade">
     <div class="rodape__marca">
-      <p class="rodape__nome">{{ shop.name }}</p>
+      {%- if settings.logo != blank and section.settings.mostrar_logo -%}
+        {%- assign altura_logo = 150 | divided_by: settings.logo.aspect_ratio | round -%}
+        <a class="rodape__logo" href="{{ routes.root_url }}">
+          {{ settings.logo | image_url: width: 300 | image_tag: width: 150, height: altura_logo, widths: '150, 300', alt: shop.name, loading: 'lazy' }}
+        </a>
+      {%- else -%}
+        <p class="rodape__nome">{{ shop.name }}</p>
+      {%- endif -%}
       {%- if section.settings.texto != blank -%}
         <div class="rodape__texto rte">{{ section.settings.texto }}</div>
       {%- endif -%}
@@ -35,7 +42,7 @@
 
     {%- if menu.links.size > 0 -%}
       <nav class="rodape__nav" aria-label="{{ 'rodape.menu' | t }}">
-        <p class="rodape__titulo">{{ menu.title | escape }}</p>
+        <p class="rodape__titulo">{{ section.settings.titulo_menu | default: menu.title | escape }}</p>
         <ul class="rodape__lista" role="list">
           {%- for link in menu.links -%}
             <li><a class="rodape__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
@@ -47,8 +54,8 @@
     {%- endif -%}
 
     {%- if section.settings.menu_2.links.size > 0 -%}
-      <nav class="rodape__nav" aria-label="{{ section.settings.menu_2.title | escape }}">
-        <p class="rodape__titulo">{{ section.settings.menu_2.title | escape }}</p>
+      <nav class="rodape__nav" aria-label="{{ section.settings.titulo_menu_2 | default: section.settings.menu_2.title | escape }}">
+        <p class="rodape__titulo">{{ section.settings.titulo_menu_2 | default: section.settings.menu_2.title | escape }}</p>
         <ul class="rodape__lista" role="list">
           {%- for link in section.settings.menu_2.links -%}
             <li><a class="rodape__link" href="{{ link.url }}">{{ link.title | escape }}</a></li>
@@ -77,6 +84,13 @@
   "enabled_on": { "groups": ["footer"] },
   "settings": [
     {
+      "type": "checkbox",
+      "id": "mostrar_logo",
+      "label": "Mostrar o logo",
+      "info": "Sem logo, aparece o nome da loja.",
+      "default": true
+    },
+    {
       "type": "richtext",
       "id": "texto",
       "label": "Texto sobre a loja"
@@ -88,9 +102,24 @@
       "default": "footer"
     },
     {
+      "type": "text",
+      "id": "titulo_menu",
+      "label": "Título do menu",
+      "info": "Vazio usa o nome do menu.",
+      "default": "Atendimento"
+    },
+    {
       "type": "link_list",
       "id": "menu_2",
-      "label": "Segundo menu (opcional)"
+      "label": "Segundo menu (opcional)",
+      "default": "main-menu"
+    },
+    {
+      "type": "text",
+      "id": "titulo_menu_2",
+      "label": "Título do segundo menu",
+      "info": "Vazio usa o nome do menu.",
+      "default": "Loja"
     },
     {
       "type": "checkbox",

@@ -14,6 +14,58 @@
   window.addEventListener('resize', medirCabecalho, { passive: true });
   window.addEventListener('scroll', medirCabecalho, { passive: true });
 
+  /* Menu do computador numa linha só: o que não cabe vai para "Mais" */
+  document.querySelectorAll('[data-nav]').forEach((nav) => {
+    const lista = nav.querySelector('[data-nav-lista]');
+    const mais = nav.querySelector('[data-nav-mais]');
+    const sobra = nav.querySelector('[data-nav-sobra]');
+    const itens = [...lista.children].filter((li) => li !== mais);
+    let larguraAnterior = 0;
+    const ajustar = () => {
+      if (!lista.clientWidth) return;
+      if (sobra.contains(document.activeElement)) return;
+      itens.forEach((li) => lista.insertBefore(li, mais));
+      mais.hidden = true;
+      if (lista.scrollWidth <= lista.clientWidth) return;
+      mais.hidden = false;
+      for (let i = itens.length - 1; i > 0 && lista.scrollWidth > lista.clientWidth; i--) sobra.prepend(itens[i]);
+    };
+    const medir = () => {
+      nav.classList.add('cabecalho__nav--medindo');
+      ajustar();
+      nav.classList.remove('cabecalho__nav--medindo');
+      medirCabecalho();
+    };
+    medir();
+    document.fonts?.ready.then(medir);
+    window.addEventListener('resize', () => {
+      if (window.innerWidth === larguraAnterior) return;
+      larguraAnterior = window.innerWidth;
+      medir();
+    }, { passive: true });
+  });
+
+  /* Descrição comprida: mostra o começo e um botão. Sem JS, aparece inteira */
+  document.querySelectorAll('[data-recolher]').forEach((texto) => {
+    const botao = texto.parentElement.querySelector('[data-recolher-botao]');
+    if (!botao) return;
+    const mudar = (aberta) => {
+      texto.classList.toggle('produto-descricao--recolhida', !aberta);
+      botao.setAttribute('aria-expanded', String(aberta));
+      botao.textContent = aberta ? botao.dataset.menos : botao.dataset.mais;
+    };
+    // As fotos da descrição carregam aos poucos: mede de novo até passar do limite.
+    const observar = new ResizeObserver(() => {
+      if (texto.scrollHeight < 1100) return;
+      observar.disconnect();
+      botao.hidden = false;
+      mudar(texto.contains(document.activeElement));
+    });
+    observar.observe(texto);
+    botao.addEventListener('click', () => mudar(botao.getAttribute('aria-expanded') !== 'true'));
+    texto.addEventListener('focusin', () => { if (!botao.hidden) mudar(true); });
+  });
+
   /* Menus em <details>: fecha ao clicar fora e com Esc; a gaveta trava o scroll da página */
   const fecharDetalhes = (excecao) => {
     document.querySelectorAll('[data-submenu][open], [data-gaveta][open]').forEach((d) => {

@@ -19,7 +19,8 @@
     {% render 'topo-secao', sobretitulo: s.sobretitulo, titulo: titulo, link: link, link_texto: s.link_texto %}
 
     {%- if colecao != blank and colecao.products_count > 0 -%}
-      <ul class="grade-produtos{% if s.colunas == '4' %} grade-produtos--4{% endif %}" role="list">
+      {%- assign mostrados = colecao.products_count | at_most: quantidade -%}
+      <ul class="grade-produtos {% render 'colunas-grade', colunas: s.colunas, mostrados: mostrados %}" role="list">
         {%- for produto in colecao.products limit: quantidade -%}
           <li>{% render 'cartao-produto', produto: produto %}</li>
         {%- endfor -%}

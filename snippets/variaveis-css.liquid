@@ -21,6 +21,27 @@
   endcase
 
   assign destaque_escuro = settings.cor_destaque | color_darken: 8
+  comment
+    O destaque pode ser claro demais para virar texto, ícone ou contorno de foco (ex.: amarelo sobre creme).
+    Só é usado assim quando passa de 4.5 sobre o fundo e sobre o apoio; senão entra a cor do texto.
+  endcomment
+  assign destaque_legivel = settings.cor_texto
+  assign contraste_fundo = settings.cor_destaque | color_contrast: settings.cor_fundo
+  assign contraste_apoio = settings.cor_destaque | color_contrast: settings.cor_apoio
+  if contraste_fundo >= 4.5 and contraste_apoio >= 4.5
+    assign destaque_legivel = settings.cor_destaque
+  endif
+  comment
+    Superfície forte (faixa de aviso e rodapé): a cor do texto invertida. Em loja de fundo escuro isso viraria
+    um bloco claro no meio da página; ali vale a cor de apoio.
+  endcomment
+  assign forte = settings.cor_texto
+  assign forte_texto = settings.cor_fundo
+  assign brilho_fundo = settings.cor_fundo | color_brightness
+  if brilho_fundo < 128
+    assign forte = settings.cor_apoio
+    assign forte_texto = settings.cor_texto
+  endif
   assign texto_suave = settings.cor_texto | color_mix: settings.cor_fundo, 72
   assign borda = settings.cor_texto | color_mix: settings.cor_fundo, 16
 -%}
@@ -44,6 +65,9 @@
     --cor-destaque-rgb: {{ settings.cor_destaque.red }} {{ settings.cor_destaque.green }} {{ settings.cor_destaque.blue }};
 
     --cor-destaque-forte: {{ destaque_escuro }};
+    --cor-forte: {{ forte }};
+    --cor-forte-texto: {{ forte_texto }};
+    --cor-destaque-legivel: {{ destaque_legivel }};
     --cor-texto-suave: {{ texto_suave }};
     --cor-borda: {{ borda }};
 

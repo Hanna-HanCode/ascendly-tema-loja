@@ -1,0 +1,8 @@
+{%- comment -%} Caminho da página: Início / meio / atual. Parâmetros: titulo, meio_titulo, meio_url (opcionais) {%- endcomment -%}
+<nav class="trilha" aria-label="{{ 'geral.trilha' | t }}">
+  <ol role="list">
+    <li><a href="{{ routes.root_url }}">{{ 'geral.inicio' | t }}</a></li>
+    {%- if meio_titulo != blank -%}<li><a href="{{ meio_url }}">{{ meio_titulo | escape }}</a></li>{%- endif -%}
+    <li aria-current="page">{{ titulo | escape }}</li>
+  </ol>
+</nav>
